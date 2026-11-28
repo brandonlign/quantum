@@ -83,7 +83,7 @@ group \(S\) of Pauli operators, called its \emph{stabilizers}. The
 acts nontrivially. The \emph{centralizer} is the set of all Pauli
 operators that commute with every stabilizer in \(S\). The \emph{minimum
 distance} \(d\) is the smallest weight of a centralizer operator outside
-\(S\)---an undetected operator that alters the
+\(S\). Such an operator goes undetected and alters the
 encoded information. An \(\qc{n,k,d}\) code encodes \(k\) logical qubits
 in \(n\) physical qubits. A code of distance \(d\) detects arbitrary
 errors on up to \(d-1\) qubits and corrects arbitrary errors on up to
@@ -286,7 +286,7 @@ Elements of \(S^\perp\setminus S\) act nontrivially on the encoded
 information, whereas stabilizers act trivially, so low-weight
 stabilizers are permitted. A code is \emph{pure to distance \(d\)} if
 every nonzero word of its centralizer has weight at least \(d\). For a
-code of distance at least \(d\), this simply means that no nonzero
+code of distance at least \(d\), this means that no nonzero
 stabilizer has weight below \(d\). We write \(A_j\) for the number of
 stabilizers of weight \(j\); the sequence of these counts is the
 \emph{weight enumerator}.
@@ -317,8 +317,8 @@ consists of those acting as \(I\) on \(T\); we identify \(W\) with
 We call a word on \(T\) a \emph{prefix} and a word on its complement a
 \emph{suffix}. For a subspace \(R\leq V_T\), write \(R_T^\perp\) for its
 orthogonal complement inside \(V_T\). Intersecting a code with
-\(W\)---keeping only the words that act as \(I\) on \(T\) and dropping
-the coordinates in \(T\)---produces its \emph{shortened code} on
+\(W\) (keeping only the words that act as \(I\) on \(T\) and dropping
+the coordinates in \(T\)) produces its \emph{shortened code} on
 \(T^c\). Given a subspace \(C\leq W\), a \emph{coset} of \(C\) is a
 translate \(w+C\); the cosets form the quotient space \(W/C\).
 
@@ -649,7 +649,7 @@ stabilizer matrix notation is described by Gundersen et al.\
 \cite{anticodes}, and related subspace constructions appear in the use
 of Goursat's lemma for subsystem codes \cite{goursat} and in
 entanglement-assisted error correction \cite{catalytic}. Our criterion
-additionally tracks the minimum weights in the two original coordinate
+also tracks the minimum weights in the two original coordinate
 blocks.
 
 \subsection{The local quotient and the shortened code}
@@ -674,7 +674,7 @@ nondegenerate symplectic form; fix a symplectic basis with matrix
 \[
  \cost(e)=\min_{v+R=e}\wt(v),
 \]
-the minimum coset weight in the original coordinate block. Note that an
+the minimum coset weight in the original coordinate block. An
 arbitrary symplectic change of basis need not preserve this weight.
 
 By Lemma~\ref{lem:shorten}, any extension satisfies

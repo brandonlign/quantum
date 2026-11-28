@@ -65,7 +65,7 @@ codes; optimal codes; nonexistence; shortening; computer-assisted proof.
 %=====================================================================
 \section{Introduction}\label{sec:intro}
 
-How many physical qubits does a binary stabilizer code need in order to
+How many physical qubits does a binary stabilizer code need to
 encode five logical qubits and correct arbitrary errors on any two of
 them? We show that the answer is seventeen. Sixteen qubits are not
 enough, and we give an explicit code on seventeen.
@@ -76,8 +76,8 @@ is the number of qubits on which it acts nontrivially. An \(\qc{n,k,d}\)
 code encodes \(k\) logical qubits in \(n\) physical qubits. Its
 \emph{centralizer} is the set of all Pauli operators that commute with
 every stabilizer in \(S\). The \emph{minimum distance} \(d\) is the
-smallest weight of a centralizer operator outside \(S\)---an undetected
-operator that alters the encoded information. A code of distance \(d\)
+smallest weight of a centralizer operator outside \(S\). Such an
+operator goes undetected and alters the encoded information. A code of distance \(d\)
 corrects arbitrary errors on up to \(\lfloor (d-1)/2\rfloor\) qubits
 \cite{knilllaflamme}, so
 correcting errors on any two qubits requires \(d\geq5\).
@@ -250,12 +250,12 @@ It contains \(S\) and has dimension \(n+k\). For \(k>0\), the minimum
 distance is \(d=\min\{\wt(v):v\in S^\perp\setminus S\}\). The code is
 \emph{pure to distance \(t\)} if every nonzero operator in
 \(S^\perp\) has weight at least \(t\). For a code of distance at least
-\(t\), this simply means that no nonzero stabilizer has weight below
+\(t\), this means that no nonzero stabilizer has weight below
 \(t\). We call elements of \(S\) \emph{stabilizer words} and write
 \(A_w\) for the number of stabilizer words of weight \(w\).
 
 Shortening a centralizer produces subspaces that are no longer
-isotropic. An \emph{additive code} of length \(\ell\) is simply any
+isotropic. An \emph{additive code} of length \(\ell\) is any
 \(\F\)-linear subspace \(C\leq V_\ell\); its elements are length-\(\ell\)
 strings over the four-letter Pauli alphabet \(\{I,X,Z,Y\}\). We call
 \(C\) an \emph{additive \((\ell,2^c,{\geq}t)_4\) code} if
@@ -278,8 +278,8 @@ subspace of operators that act as \(I\) outside \(T\), and let
 \(W=V_{T^c}\) be the subspace of operators that act as \(I\) on \(T\).
 Then \(V_n=V_T\oplus W\). We write \(\pi_T\) for restriction to \(T\),
 and identify \(W\) with \(V_{n-|T|}\) when convenient. Intersecting a
-code with \(W\)---keeping only the words that are \(I\) on \(T\) and
-dropping the coordinates in \(T\)---produces its \emph{shortened code}
+code with \(W\) (keeping only the words that are \(I\) on \(T\) and
+dropping the coordinates in \(T\)) produces its \emph{shortened code}
 on \(T^c\). Given a subspace \(C\leq W\), a \emph{coset} of \(C\) in
 \(W\) is a shifted copy \(w+C=\{w+x:x\in C\}\); the set of all cosets
 forms the quotient vector space \(W/C\).
@@ -418,7 +418,7 @@ outside \(B\). From them we form the \emph{split weight enumerator}
 \]
 which counts the stabilizer words in \(S\) of weight \(a\) on \(B\) and
 weight \(b\) outside. In case~(d) below there is no fixed block:
-\(w=0\), \(f=16\), and the variables are simply the global counts
+\(w=0\), \(f=16\), and the variables are the global counts
 \(x_b=A_b\).
 
 Two linear transformations of \(H_{a,b}\) yield further nonnegative
@@ -454,7 +454,7 @@ constraint is given a name for reference in Appendix~\ref{app:purity}:
 \end{enumerate}
 In case~(d) there is no block, \(H_b=A_b\), and the constraints are
 named \(L_b\) and \(A_j\) in the same way. None of these constraints
-assumes purity. Note that \(H_{0,0}=1\) automatically enforces
+assumes purity. The condition \(H_{0,0}=1\) automatically enforces
 \(s_0\in S\). Indeed, the only coset of \(R\) in \(R^\perp\cap V_B\)
 containing a weight-\(0\) word is \(R=\{I^w,Z^w\}\) itself, so its
 pattern is the only one with \(P_0>0\); thus \(H_{0,0}=1\) forces \(R\)
@@ -706,9 +706,9 @@ Thus condition~\eqref{eq:adm} depends on \(C\) solely through the
 \(1024\)-entry table \(\delta\), and only elements with
 \(\cost(e)\leq4\) matter: for each such \(e\), \(Me\) must avoid all
 syndromes \(u\) with \(\delta(u)<5-\cost(e)\). A converse also holds.
-Together with a commutation condition \(MJM^\tr=\Gamma\)---where \(J\)
-is the symplectic form on \(E\) and \(\Gamma\) is the matrix of
-symplectic inner products of \(v_1,\ldots,v_{10}\)---the
+Let \(J\) be the symplectic form on \(E\) and \(\Gamma\) the matrix
+of symplectic inner products of \(v_1,\ldots,v_{10}\). Together with
+the commutation condition \(MJM^\tr=\Gamma\), the
 inequalities~\eqref{eq:adm} characterize all codes with the given \(T\),
 \(p\) and \(C\); this is proved in the companion paper \cite{li17}. We
 need only the necessary direction and never impose \(MJM^\tr=\Gamma\):
