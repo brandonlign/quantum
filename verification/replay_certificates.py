@@ -60,8 +60,7 @@ def main():
     total = 0
     for group, checker, expected in [
         ('16', 'check_certificates.py', 6),
-        ('17', 'check_certificates.py', 7),
-        ('17-frame-counts', 'check_certificates.py', 13),
+        ('17', 'check_certificates.py', 5),
     ]:
         paths = sorted((HERE/'certificates'/group).glob('*.json'))
         assert len(paths) == expected, (group, len(paths), expected)

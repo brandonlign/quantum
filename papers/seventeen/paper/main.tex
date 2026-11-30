@@ -48,14 +48,16 @@ We show that eighteen is the smallest number of physical qubits needed
 for a binary stabilizer code that encodes three logical qubits with
 minimum distance six. The main result is the lower bound: no binary
 \(\qc{17,3,6}\) stabilizer code exists, pure or degenerate. Integer
-certificates for the weight enumerator show that any such code would be
-pure and would contain a stabilizer of weight eight. A parity argument
-on the remaining nine qubits then leaves five possibilities for the
-stabilizers supported on those eight qubits. The rest of the code is
-determined by a linear map that must satisfy a commutation equation and
-a weight condition, and the kernel of this map splits each possibility
-into further cases. We classify all corresponding nine-qubit shortened
-codes and run an exhaustive search for such maps, ruling out every case.
+certificates and identities for the weight enumerator show that any such
+code would be pure, with at most two stabilizers of weight six or seven
+and at least 120 of weight eight. We choose a weight-eight stabilizer
+whose support neither contains nor avoids a lighter one, and show that
+it is the only nontrivial stabilizer supported on its eight qubits. The
+rest of the code is determined by a linear map that must satisfy a
+commutation equation and a weight condition, and the kernel of this map
+splits the problem into five cases. We classify all corresponding
+nine-qubit shortened codes and run an exhaustive search for such maps,
+ruling out every case.
 For the upper bound, we give fifteen explicit generators of a pure
 \(\qc{18,3,6}\) code whose distance can be checked in seconds.
 Previously, Grassl's tables left both \(\qc{17,3}\) and \(\qc{18,3}\)
@@ -144,31 +146,36 @@ support. Linear identities relate these counts to the centralizer and to
 a parity-shifted coset called the \emph{shadow}, yielding linear systems
 with no nonnegative solution. Each infeasibility is certified by an
 explicit list of integer multipliers, which can be checked in exact
-arithmetic. This shows that \(S\) is pure, that it contains a stabilizer
-\(p\) of weight eight, and that it has at most two stabilizers of weight
-six or seven.
+arithmetic. This shows that \(S\) is pure and has at most two
+stabilizers of weight six or seven. Two exact identities between the
+weight counts and the shadow then give at least 120 stabilizers of
+weight eight.
 
-\emph{Step 2: split the code across the weight-eight stabilizer.} Let
-\(T\) be the support of \(p\). Keeping only centralizer operators that
-act trivially on \(T\) and dropping the coordinates in \(T\) leaves a
-\emph{shortened code} \(C\) on the remaining nine qubits. A parity
-argument shows that a nine-qubit additive code (a binary linear subspace
-of Pauli operators) of minimum weight six has binary dimension at most
-six. Consequently, the stabilizers supported on \(T\) form a subspace
-\(R\) of dimension one or two, and up to equivalence there are five
-possibilities for \(R\). The shortened code \(C\) belongs to one of
-\(32{,}865\) or \(56\) equivalence classes, which we classify and
-certify to be complete. An extension criterion
+\emph{Step 2: split the code across a well-chosen weight-eight
+stabilizer.} We choose a weight-eight stabilizer \(p\) whose support
+\(T\) neither contains nor avoids a stabilizer of weight six or seven;
+a counting argument shows that at least 68 of them qualify. Keeping
+only centralizer operators that act trivially on \(T\) and dropping the
+coordinates in \(T\) leaves a \emph{shortened code} \(C\) on the
+remaining nine qubits. A parity argument shows that a nine-qubit
+additive code (a binary linear subspace of Pauli operators) of minimum
+weight six has binary dimension at most six, so the stabilizers
+supported on \(T\) form a subspace \(R\) of dimension one or two. For
+our choice of \(p\), a dimension-two \(R\) must be the plane
+\(\langle Z^8,X^8\rangle\), and a short weight count together with one
+finite search rules it out. Hence \(R=\langle p\rangle\), and the
+shortened code \(C\) belongs to one of \(32{,}865\) equivalence classes,
+which we classify and certify to be complete. An extension criterion
 (Theorem~\ref{thm:extension}) then encodes the rest of the code as a
 linear map \(M\) from local operators on \(T\) to cosets of \(C\),
 subject to a commutation equation and a weight inequality. The kernel of
 \(M\) consists of logical operators supported on \(T\); its dimension
 and the hull of \(C\) (its intersection with its orthogonal complement)
-split each type into a small number of cases.
+leave five cases.
 
-\emph{Step 3: search every case.} For each type, equivalence class, and
-kernel case, an exhaustive computer search looks for such a map \(M\)
-and finds none.
+\emph{Step 3: search every case.} For each equivalence class and kernel
+case, an exhaustive computer search looks for such a map \(M\) and finds
+none.
 
 \begin{figure}[htbp]
 \centering
@@ -176,9 +183,9 @@ and finds none.
  box/.style={draw=black!60,fill=black!4,rounded corners=1pt,
  text width=4.1cm,minimum height=1.05cm,align=center,font=\small},
  node distance=0.5cm and 0.45cm]
-\node[box] (a) {Pure; a stabilizer of weight eight; \(A_6+A_7\leq2\)};
-\node[box,right=of a] (b) {Shorten on its support: five local types \(R\)};
-\node[box,right=of b] (c) {\(C\) is one of \(32{,}865\) or \(56\) classes};
+\node[box] (a) {Pure; \(A_6+A_7\leq2\); \(A_8\geq120\)};
+\node[box,right=of a] (b) {A crossing weight-eight stabilizer has \(R=\langle Z^8\rangle\)};
+\node[box,right=of b] (c) {\(C\) is one of \(32{,}865\) classes};
 \node[box,below=of c] (d) {The code gives a map \(M\) with a commutation equation and a weight condition};
 \node[box,left=of d] (e) {Kernel cases; complete search: no case admits such a map};
 \node[box,left=of e] (f) {No \(\qc{17,3,{\geq}6}\) code};
@@ -232,8 +239,9 @@ derives the five local types. Section~\ref{sec:extension} establishes
 the extension criterion together with the kernel and hull identities
 used in Steps~2 and~3. Section~\ref{sec:classification} proves that the
 classifications are complete, and Section~\ref{sec:search} describes the
-search for extension maps. Sections~\ref{sec:rank-two}
-and~\ref{sec:rank-one} exclude the rank-two and rank-one types.
+search for extension maps. Section~\ref{sec:crossing} chooses the
+weight-eight stabilizer and excludes the rank-two types, and
+Section~\ref{sec:rank-one} excludes the rank-one type.
 Section~\ref{sec:proof} assembles the proof of Theorem~\ref{thm:main}
 and summarizes the computational checks. Finally, Section~\ref{sec:code}
 presents the \(\qc{18,3,6}\) code, proves Theorem~\ref{thm:code}, and
@@ -377,9 +385,9 @@ Assume that \(S\leq V_{17}\) is a \(\qc{17,3,d\geq6}\)
 stabilizer code, so \(\dim S=14\), \(|S|=2^{14}\), and \(\dim S^\perp=20\).
 Recall that the counts \(A_j\) include all elements of the group,
 including products of basis generators.
-This section proves that \(S\) is pure, that it contains a word of
-weight eight, and that the stabilizer supported on such a word has one
-of five types.
+This section proves that \(S\) is pure, that it contains at least 120
+words of weight eight, and that the stabilizer supported on such a word
+has one of five types.
 
 \subsection{Exact weight-enumerator certificates}\label{sec:certificates}
 
@@ -493,11 +501,10 @@ negative right-hand side in exact integer arithmetic. Although the
 multipliers may be found by numerical optimization, the certificate is
 checked using integer arithmetic alone.
 
-\subsection{Purity and the weight-eight word}
+\subsection{Purity and the weight-eight words}
 
 \begin{proposition}[Exact enumerator consequences]\label{prop:17-enumerator}
-The hypothetical code is pure to distance six, contains a stabilizer word
-of weight eight, and satisfies
+The hypothetical code is pure to distance six and satisfies
 \begin{equation}\label{eq:light-budget}
  A_6+A_7\leq2.
 \end{equation}
@@ -509,10 +516,8 @@ proposed word of weight \(w\), local Clifford operations normalize it
 to \(Z^w\); the linear system uses the coset-pattern columns of
 \(\langle Z^w\rangle\) on its support, together with the low-distance
 equations through weight five. Hence \(A_1=\cdots=A_5=0\), which implies
-purity because the logical distance is at least six. With these zeros
-imposed, the ordinary weight-enumerator system together with \(A_8=0\)
-has an exact infeasibility certificate with negative right-hand side
-\(-3{,}932{,}160\). The six certificates are:
+purity because the logical distance is at least six. The five
+certificates are:
 \begin{center}\small
 \begin{tabular}{@{}lrr@{}}\toprule
 Case&Columns&Negative right-hand side\\\midrule
@@ -520,8 +525,7 @@ Weight 1&17&\(-786{,}432\)\\
 Weight 2&48&\(-5{,}324{,}800\)\\
 Weight 3&45&\(-442{,}368\)\\
 Weight 4&84&\(-81{,}920\)\\
-Weight 5&78&\(-114{,}688\)\\
-Pure, \(A_8=0\)&18&\(-3{,}932{,}160\)\\\bottomrule
+Weight 5&78&\(-114{,}688\)\\\bottomrule
 \end{tabular}
 \end{center}
 Here ``Columns'' means the number of nonnegative variables in the
@@ -538,6 +542,35 @@ with \((-851968,-278528,-507904,-147456,-180224)\), and the shadow rows
 \(j=0,\ldots,4\) with \((88,32,18,4,2)\). This yields
 \(32768(A_6+A_7)\leq65536\), and dividing by 32768 proves
 \eqref{eq:light-budget}.
+\end{proof}
+
+Keeping the shadow rows in the last combination as equalities gives an
+exact identity. Write \(\mathrm{Sh}_j=B^{-1}\sum_w(-1)^w
+\mathcal{K}_j(w)A_w\) for the number of shadow words of weight \(j\).
+
+\begin{lemma}[Two weight identities]\label{lem:identities}
+A hypothetical \(\qc{17,3,6}\) code satisfies
+\begin{align}
+ A_6+A_7+44\,\mathrm{Sh}_0+16\,\mathrm{Sh}_1+9\,\mathrm{Sh}_2
+   +2\,\mathrm{Sh}_3+\mathrm{Sh}_4&=2,\label{eq:id-light}\\
+ A_8-5A_7&=120+420\,\mathrm{Sh}_0+160\,\mathrm{Sh}_1+75\,\mathrm{Sh}_2
+   \notag\\
+ &\qquad+18\,\mathrm{Sh}_3+7\,\mathrm{Sh}_4.\label{eq:id-eight}
+\end{align}
+Consequently the shadow has no word of weight below three,
+\(2\,\mathrm{Sh}_3+\mathrm{Sh}_4\leq2\), and \(A_8\geq120\).
+\end{lemma}
+\begin{proof}
+Both sides of each identity are linear in \(A_0,\ldots,A_{17}\).
+Substituting \(A_0=1\), \(A_1=\cdots=A_5=0\), the total
+\(\sum_wA_w=B\), and the five low-weight equations, the difference of
+the two sides vanishes identically; for \eqref{eq:id-light} this is the
+combination above divided by 32768. The checker
+\pathcode{verification/check_crossing.py} verifies both identities in
+exact rational arithmetic. All counts are nonnegative integers, so
+\eqref{eq:id-light} forces \(\mathrm{Sh}_0=\mathrm{Sh}_1=\mathrm{Sh}_2=0\)
+and \(2\,\mathrm{Sh}_3+\mathrm{Sh}_4\leq2\), and \eqref{eq:id-eight}
+gives \(A_8\geq120+5A_7\geq120\).
 \end{proof}
 
 \subsection{A nine-coordinate dimension bound}
@@ -595,8 +628,9 @@ Choose a weight-eight stabilizer word \(p\), set
 and \(r=\dim R\). By Lemma~\ref{lem:shorten}, the shortened centralizer
 has length nine and dimension \(4+r\); by purity, its minimum distance
 is at least six. Lemma~\ref{lem:nine-bound} therefore gives
-\(1\leq r\leq2\). The rest of the argument applies to every choice of
-the weight-eight word \(p\).
+\(1\leq r\leq2\). Sections~\ref{sec:extension}--\ref{sec:search} apply
+to any choice of \(p\); Section~\ref{sec:crossing} fixes a convenient
+one.
 
 If \(r=1\), then \(R=\langle Z^8\rangle\). If \(r=2\), choose
 \(\zeta\in R\setminus\langle p\rangle\), and let \(\alpha\) be the
@@ -1060,22 +1094,12 @@ classes have hull dimensions \(h=0,2,6\) with multiplicities 15, 33, and
 \subsection{The local codes on eight coordinates}\label{sec:local-classifications}
 
 The local centralizer codes \(H=S^\perp\cap V_T\) used in
-Sections~\ref{sec:rank-two} and \ref{sec:rank-one} are also obtained by
+Section~\ref{sec:rank-one} are also obtained by
 puncturing and lifting. Puncturing an eight-coordinate code of minimum
 distance six preserves its binary dimension and gives a seven-coordinate
 code of minimum distance at least five.
 
-\emph{The full plane.} For dimension four, the 43 parent classes above
-suffice. Testing all \(2^8=256\) ordered pairs of linear forms per
-parent yields 861 valid lifts and 28 equivalence classes. Fifteen
-classes contain a word of weight eight, six of these are isotropic, and
-exactly three contain a full-support plane. Writing \(B\) for each of
-these three codes, we test all 256 cosets in \(B^\perp/B\). In total,
-two cosets have minimum weight six, and the resulting dimension-five
-codes form a single equivalence class. This supplies the local code
-needed in Proposition~\ref{prop:17-plane}.
-
-\emph{The rank-one type.} Here a code \(H\) of dimension \(q+1\) is
+For the rank-one type, a code \(H\) of dimension \(q+1\) is
 marked by a full-support word \(p\in\rad(H)\). At \(q=1\), we normalize
 \(p=Z^8\) and test every possible second generator modulo addition of
 \(p\). At \(q=2,3\), we lift every seven-coordinate parent of dimension
@@ -1092,10 +1116,11 @@ words are inequivalent are not identified.
 
 Each remaining case fixes a local type \(R\), a classified shortened
 code \(C\), and, where needed, the kernels \(K\) and \(N\). This section
-describes the search for matrices \(M\) satisfying \eqref{eq:exact},
-which is used for all five local types. Symmetry reductions and screens
-specific to one type are presented with that type in
-Sections~\ref{sec:rank-two} and \ref{sec:rank-one}.
+describes the search for matrices \(M\) satisfying \eqref{eq:exact}.
+It is used for the full plane with hull zero in
+Section~\ref{sec:crossing} and for the rank-one type in
+Section~\ref{sec:rank-one}, where the screens specific to that type are
+presented.
 
 \subsection{Coset distances from physical words}
 
@@ -1355,160 +1380,231 @@ completion. The verification programs reconstruct this decomposition and
 check the completion records for every expected part.
 
 %=====================================================================
-\section{The four rank-two types}\label{sec:rank-two}
+\section{A crossing weight-eight stabilizer}\label{sec:crossing}
 
-In this section, \(R\) has rank two, so \(a=12\), \(\mu=6\), \(b=12\),
-and \(C\) is one of the 56 classes of \((9,2^6,\geq6)_4\) codes.
+Call a stabilizer word of weight six or seven \emph{light}. By
+\eqref{eq:light-budget} there are at most two light words. A
+weight-eight stabilizer word \(p\) is \emph{crossing} if no light word
+is supported inside \(\operatorname{supp}p\) or inside its complement.
+This section shows that crossing words exist and that the local
+stabilizer of a crossing word has rank one.
 
-\subsection{Weight profiles and counting}
+\subsection{Crossing words exist}
 
-For the types with local weights \((6,6,8)\) and \((7,7,8)\), the local
-plane already contains two words of weight six or seven, so equality
-holds in \eqref{eq:light-budget} and every stabilizer word outside \(R\)
-has weight at least eight. For type \((6,8,8)\), the possible global
-profiles are \((A_6,A_7)=(1,0),(1,1),(2,0)\). After removing the local
-weight-six word, the allowed counts outside \(R\) are
-\((0,0),(0,1),(1,0)\). These restrictions count distinct stabilizer
+\begin{lemma}[Crossing words]\label{lem:crossing}
+A hypothetical \(\qc{17,3,6}\) code has at least 68 crossing words of
+weight eight.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:identities} there are at least 120 words of weight
+eight. Fix a light word \(\ell\) of weight \(w\in\{6,7\}\) and support
+\(U\). We show that at most 15 words of weight eight have support
+disjoint from \(U\) and at most 11 have support containing \(U\). The
+two light words then disqualify at most \(2(15+11)=52\) words, leaving
+at least 68.
+
+A stabilizer word with support disjoint from \(U\) lies in
+\(S\cap V_{U^c}\). Lemma~\ref{lem:shorten}, applied to the
+\((17-w)\)-coordinate set \(U^c\), gives
+\[
+ \dim(S\cap V_{U^c})=14-2w+\dim(S^\perp\cap V_U).
+\]
+Every nonzero word of \(S^\perp\cap V_U\) has weight at least six. For
+\(w=6\) such a word has full support, so projection onto one coordinate
+is injective and \(\dim(S^\perp\cap V_U)\leq2\). For \(w=7\) a nonzero
+word cannot vanish on two coordinates, so projection onto two
+coordinates is injective and \(\dim(S^\perp\cap V_U)\leq4\). In both
+cases \(\dim(S\cap V_{U^c})\leq4\), which gives at most 15 nonzero
 words.
 
-In each rank-two type, the adapted \(Z\)-only quotient has dimension
-six. Every nonzero class has minimum weight at most four, because adding
-\(Z^8\) complements the support of a \(Z\)-only word. At distance six,
-the extension map \(M\) must therefore be injective on this subspace. By
-\eqref{eq:exact}, classes of minimum weight one must map to labels of
-coset distance at least five, and injectivity makes these labels
-distinct. Hence type \((6,6,8)\) requires four distinct labels of coset
-distance at least five, while the next two types require two.
-Among the 56 shortened-code classes, these counting tests leave 48, 52,
-and 52 classes, respectively.
+Now let \(p\) have weight eight and support \(T\supseteq U\), and
+normalize \(p=Z^8\) on \(T\). Let \(\alpha\) be the number of
+coordinates where \(\ell\) has letter \(X\) or \(Y\); it is even because
+\(\ell\) commutes with \(p\). The word \(\ell+p\) is nonzero and has
+weight \(\alpha+8-w\). If it has weight six or seven, it is the second
+light word \(\ell'\), and \(p=\ell+\ell'\); this accounts for at most
+one word \(p\). For \(w=7\) this is the only possibility, because
+\(\alpha\leq6\). For \(w=6\) the only other possibility is
+\(\alpha=6\): then \(\ell\) differs from \(p\) at every coordinate of
+\(U\), and \(p+\ell\) is a second weight-eight word with the same
+support. These words come in pairs \(\{p,p+\ell\}\), each pair with
+support \(U\cup O\) for a two-element set \(O\subseteq U^c\).
 
-\subsection{The three mixed types}
-
-For the types \((6,8,8)\) and \((7,7,8)\), the second generator
-\(\zeta\) has letter \(X\) on six coordinates, and permutations of those
-six coordinates fix both generators of \(R\). The searches for these two
-types exploit this six-coordinate symmetry. The first image is held
-fixed, while the remaining images are represented as differences from a
-chosen anchor among six points; coordinate permutations reorder and
-reanchor these points.
-
-A lexicographically least full tuple is increasing, and no translated
-anchor tuple is smaller. Because the search assigns points in increasing
-order, its current partial tuple is a fixed initial segment of every
-completion in that branch. Under a change of anchor, adding future
-points can only decrease the initial entries of the sorted translated
-list. Thus, if the points already assigned give a smaller initial
-segment after translation, every completion is physically equivalent to
-a smaller tuple; such a branch cannot contain the least representative
-and can be discarded. The same physical action is transported to the
-complementary basis, including its possible shear. Optional relaxed
-complementary-domain filters that are not invariant under reanchoring
-are disabled in this search, while the complete \(Y\)-test is retained.
-
-\begin{proposition}[Mixed rank-two types]\label{prop:17-mixed}
-The three local types with weights \((6,6,8)\), \((6,8,8)\), and
-\((7,7,8)\) admit no extension to the hypothetical code.
-\end{proposition}
-\begin{proof}[Computer-assisted proof]
-For each surviving shortened code and allowed pair \((A_6,A_7)\), we
-enumerate every eligible first syndrome image and every compatible
-independent tuple of six \(Z\)-only images. For each tuple, we solve
-every complementary-image assignment, including all diagonal freedom,
-using \(\Gamma=MJM^\tr\) and all distance inequalities in the original
-coordinates. Completed maps must also have the prescribed numbers of
-weight-six and weight-seven words outside \(R\). The equations and
-pruning conditions are those of
-Sections~\ref{sec:completion}--\ref{sec:procedure}.
-
-The complete records cover 641 first-image cases for type \((6,6,8)\),
-650 for \((7,7,8)\), and 1,950 across the three profiles of \((6,8,8)\).
-Every case is exhausted with no accepted completion; for the first type,
-no complete assignment to the six \(Z\)-only images passes the necessary
-conditions. By the argument above, the six-coordinate permutation
-reduction used in the latter two searches preserves every complete
-extension. Together, the counting conditions and completed searches
-cover all 56 shortened-code classes in each applicable profile.
+Take \(p_1,p_2\) from different pairs, with outside sets \(O_1,O_2\). At
+a coordinate \(i\in U\), both letters \((p_1)_i\) and \((p_2)_i\) differ
+from \(\ell_i\), so \((p_1+p_2)_i\) is either zero or \(\ell_i\).
+Consequently \(p_1+p_2\) and \(p_1+p_2+\ell\) have complementary
+supports inside \(U\), and they agree outside \(U\), where both are
+supported in \(O_1\cup O_2\) with some weight \(o\). Both are nonzero
+stabilizer words, and at most one of them is light, because \(\ell\) is
+already light. Their weights therefore sum to at least \(6+8\), that is,
+\(6+2o\geq14\). Hence \(o\geq4\), and \(O_1\cap O_2=\varnothing\). The
+eleven coordinates of \(U^c\) contain at most five disjoint pairs, so
+at most ten words of weight eight contain \(U\) in this way. Together
+with the word \(\ell+\ell'\), at most 11 words contain \(U\).
 \end{proof}
 
-\subsection{The full plane}
+\subsection{A plane caps its complement}
 
-For the full plane \(R=\langle Z^8,X^8\rangle\), the local centralizer
-has additional structure. For a word \(v\) on \(T\), let
-\(n_I,n_X,n_Y,n_Z\) be its four symbol counts. Adding \(X^8\), \(Y^8\),
-or \(Z^8\) permutes these counts, so the four words of \(v+R\) have
-weights \(8-n_I,8-n_X,8-n_Y,8-n_Z\), summing to 24. Every coset outside
-\(R\) in the local centralizer \(H=S^\perp\cap V_T\) lies in
-\(S^\perp\setminus S\), so all four of its words have weight at least
-six. Consequently, all four weights equal six and every symbol count is
-two. The full local centralizer \(H\) is even, and hence
-isotropic by \eqref{eq:polar}. Its quotient \(K=H/R\) is an isotropic
-logical subspace, giving \(q\leq3\) by Proposition~\ref{prop:kernel}.
-Setting \(t=0\) in that proposition gives
+The next lemma uses the shadow \(\mathcal A\) of
+Section~\ref{sec:certificates}. By Lemma~\ref{lem:identities}, every
+shadow word has weight at least three, and if \(\sigma_4\) and
+\(\sigma_3\) count the shadow words of weights four and three in any
+subset of \(\mathcal A\), then \(\sigma_4+2\sigma_3\leq2\).
+
+\begin{lemma}[Plane cap]\label{lem:plane-cap}
+Let \(A\) be a set of eight coordinates such that \(S\cap V_A\)
+contains a plane of three weight-eight words, and let \(B=A^c\). Then
+\(\dim(S\cap V_B)\leq2\).
+\end{lemma}
+\begin{proof}
+Suppose \(\dim(S\cap V_B)\geq3\). A three-dimensional binary space maps
+to each coordinate \(\F^2\) with nonzero kernel, so at most six of its
+seven nonzero words are nonzero at that coordinate. Hence every
+three-dimensional \(Q\leq S\cap V_B\) has total weight at most
+\(9\cdot6=54\).
+
+\emph{Odd case.} Suppose \(S\cap V_B\) contains a word of odd weight, and
+choose \(Q\) through it. Weight parity is linear on \(Q\) by
+\eqref{eq:polar}, so \(Q\) has four odd words and three nonzero even
+words. A word that is not light has weight at least nine if odd and
+eight if even, and each of the at most two light words lowers this
+bound by two. The total weight of \(Q\) is therefore at least
+\(4\cdot9+3\cdot8-4=56>54\).
+
+\emph{Even case.} Otherwise every word of \(S\cap V_B\) is even. If
+\(s,s'\in S\) agree on \(A\), then \(s+s'\in S\cap V_B\), and
+\eqref{eq:polar} gives \(\varepsilon(s)=\varepsilon(s')\). Thus
+\(\varepsilon\) induces a linear functional on \(\pi_A(S)\). Extend it to
+\(V_A\) and represent it by some \(u\in V_A\). Then
+\(\langle u,s\rangle=\varepsilon(s)\) for every \(s\in S\), so \(u\) lies
+in the shadow, and so does \(u+c\) for every \(c\in S^\perp\cap V_A\). By
+Lemma~\ref{lem:shorten}, \(\dim(S^\perp\cap V_A)=2+\dim(S\cap
+V_B)\geq5\). Let \(K\) be the given plane, and choose a five-dimensional
+\(H\) with \(K\leq H\leq S^\perp\cap V_A\).
+
+We first determine \(H\). Its 31 nonzero words have weight at least six,
+so their total weight is at least 186. If some coordinate projection of
+\(H\) had rank at most one, at most 16 words would be nonzero there and
+at most 24 at each other coordinate, for a total of at most
+\(7\cdot24+16=184\). So every coordinate carries exactly 24 nonzero
+words, the total is 192, and the counts \(a_6,a_7,a_8\) of words of each
+weight satisfy \(a_7+2a_8=6\). For each of the 28 pairs of coordinates,
+the projection of \(H\) onto that pair has a nonzero kernel. A nonzero
+word vanishing on two coordinates has weight six and vanishes on only
+one pair, so \(a_6\geq28\). This forces \(a_6=28\), \(a_7=0\), and
+\(a_8=3\). It also shows that each pair kernel has exactly one nonzero
+word, so \(H\) maps onto \(V_{\{i,j\}}\) for every pair \(\{i,j\}\).
+
+The three words of \(K\) are nonzero at every coordinate, so \(K\)
+projects bijectively onto each coordinate \(\F^2\). After a local
+Clifford operation at each coordinate, \(K=\{I^8,X^8,Y^8,Z^8\}\). The 32
+shadow words of \(u+H\) split into eight cosets of \(K\). For a coset
+\(v+K\) and a letter \(\lambda\), let \(z_\lambda\) be the number of
+coordinates where \(v\) has letter \(\lambda\). The four words
+\(v+\lambda^8\) then have weights \(8-z_\lambda\), and
+\(z_I+z_X+z_Y+z_Z=8\). Since shadow words have weight at least three,
+every \(z_\lambda\leq5\). Let \(f\) and \(g\) be the numbers of these 32
+values equal to four and five; then \(f+2g\leq2\).
+
+For \(\kappa\in K\), we have \(\varepsilon(\kappa)=0\),
+\(\langle u,\kappa\rangle=\varepsilon(\kappa)=0\), and
+\(\langle H,\kappa\rangle=0\). By \eqref{eq:polar}, the four words of
+each coset have the same parity, so the four values \(z_\lambda\) of a
+coset have the same parity. Their sum of \(\binom{z_\lambda}{2}\) is
+then determined by the multiset: an even coset is \(\{2,2,2,2\}\),
+\(\{4,2,2,0\}\) or \(\{4,4,0,0\}\), with sum \(4+4\cdot\#\{z=4\}\); an
+odd coset is \(\{3,3,1,1\}\) or \(\{5,1,1,1\}\), with sum
+\(6+4\cdot\#\{z=5\}\). If \(e\) cosets are even, the total over all 32
+words is
 \[
- h=2q,\qquad \dim N=q.
+ \sum\binom{z}{2}=48-2e+4(f+g).
 \]
-The dimension-six shortened-code classification has hull distribution
-\(h=0,2,6\) with 15, 33, and 8 classes, and no hull-four class occurs,
-leaving only \(q=0,1,3\).
-
-The possible local spaces \(H\) are classified as follows. For \(q=1\),
-a word of \(H\setminus R\) has two occurrences of each Pauli letter, so
-coordinate permutations give a single local type \(H\). For \(q=3\),
-every local \(H\) contains a dimension-four subcode containing \(R\).
-The complete eight-coordinate distance-six dimension-four classification
-of Section~\ref{sec:local-classifications} contains three isotropic
-classes with a full-support plane, and testing all 256 normalizer cosets
-for each gives a single dimension-five local type \(H\) containing
-\(R\). In both cases, \(R\) consists of the three nonzero full-support
-words, so physical equivalences preserve the plane as a whole. The
-search for this type uses the corresponding physical eight-coordinate
-action, verified on the full quotient basis.
-
-\begin{proposition}[Full rank-two plane]\label{prop:17-plane}
-The local type \(R=\langle Z^8,X^8\rangle\) admits no extension.
-\end{proposition}
-\begin{proof}[Computer-assisted proof]
-For every shortened-code class of nonzero hull, we enumerate every
-\(q\)-space \(N\leq\rad(P)\) up to verified physical suffix
-automorphisms. Any subspace with more than two words of weight six or
-seven violates \eqref{eq:light-budget} and is excluded directly. The
-remaining cases yield 63 \(N\)-orbits for \(q=1\) and 164 for \(q=3\).
-
-We test all identifications between the quotient radical and the local
-kernel radical modulo physical prefix equivalence. For \(q=3\), the
-induced physical group on \(K\) has order 21 and acts freely on the 168
-identifications (an invertible identification fixed by an element forces
-that element to be the identity), giving eight orbits of size 21. In
-total, there are \(63+164\cdot8=1375\) extension problems with fixed
-kernels and radical identifications, covering all 41 nonzero-hull
-shortened-code classes. The \(N\)-orbits are obtained by enumerating all
-three lines in each hull-two space and all 1,395 three-dimensional
-subspaces in each hull-six space; the recorded orbits partition these
-sets, with sizes summing to three or 1,395 for each shortened code. Each
-problem is searched as in Section~\ref{sec:search} with the prescribed
-kernels of Lemma~\ref{lem:fixedkernel}. The search exhausts all
-assignments to the \(Z\)-only basis images, and for each of the 2,960
-surviving tuples, exhaustive search finds no assignment to the
-complementary images.
-
-For the 15 hull-zero shortened-code classes, \(q=0\), and the
-verification considers every admissible pair \((A_6,A_7)\), including
-\(A_6=A_7=0\) and the cases with larger minimum stabilizer weight. These
-are ruled out either by separate profile exclusions or by completed
-extension searches with 72,827 first-image cases. The verification
-program checks both sets of records and their coverage of all allowed
-pairs. Together, these cover all 56 shortened-code classes and all
-allowed global profiles.
+On the other hand, this total counts pairs of a word in \(u+H\) and a
+pair of coordinates on which it vanishes. Because \(H\) maps onto every
+pair of coordinates, exactly two words of \(u+H\) vanish on each of the
+28 pairs, and the total is 56. Since \(f+g\leq2\), equality requires
+\(e=0\) and \(f+g=2\). But with \(e=0\) there are no fours, so \(g=2\)
+and \(f+2g=4>2\), a contradiction.
 \end{proof}
 
-Propositions~\ref{prop:17-mixed} and \ref{prop:17-plane} exclude every
-rank-two type. Because the weight-eight word \(p\) was chosen
-arbitrarily, we obtain the following corollary.
+\subsection{The local stabilizer of a crossing word}
 
-\begin{corollary}\label{cor:rank-one-everywhere}
-In a hypothetical \(\qc{17,3,6}\) code, every weight-eight stabilizer
-word \(p\) satisfies \(S\cap V_{\operatorname{supp}p}=\langle p\rangle\).
+Section~\ref{sec:types} lists five local types. In each of the three
+types with weights \((6,6,8)\), \((6,8,8)\) and \((7,7,8)\), the plane
+\(R\) contains a light word supported inside \(T\), so these types never
+occur at a crossing word. It remains to treat the full plane
+\(R=\langle Z^8,X^8\rangle\), where \(a=12\), \(\mu=6\), \(b=12\), and
+\(C\) is one of the 56 classes of \((9,2^6,\geq6)_4\) codes.
+
+For a word \(v\) on \(T\), let \(n_I,n_X,n_Y,n_Z\) be its four symbol
+counts. Adding \(X^8\), \(Y^8\), or \(Z^8\) permutes these counts, so the
+four words of \(v+R\) have weights \(8-n_I,8-n_X,8-n_Y,8-n_Z\), summing
+to 24. Every coset outside \(R\) in the local centralizer
+\(H=S^\perp\cap V_T\) lies in \(S^\perp\setminus S\), so all four of its
+words have weight at least six. Consequently all four weights equal six
+and every symbol count is two. The local centralizer \(H\) is even, and
+hence isotropic by \eqref{eq:polar}. Its quotient \(K=H/R\) is an
+isotropic logical subspace, so \(q\leq3\) and \(t=0\) in
+Proposition~\ref{prop:kernel}, which gives
+\begin{equation}\label{eq:plane-hull}
+ h=2q,\qquad \dim N=q.
+\end{equation}
+Here \(N=\ker\tau\) consists of the suffixes of the stabilizer words
+supported on \(W\), so \(N\) is identified with \(S\cap W\). The 56
+classes have hull dimensions 0, 2, and 6, with 15, 33, and 8 classes. In
+each of the 33 hull-two classes, all three nonzero hull words have
+weight six; the checker \pathcode{verification/check_crossing.py}
+verifies this from the stored generators.
+
+\begin{proposition}[Crossing words have rank one]\label{prop:crossing}
+If \(p\) is a crossing word of weight eight, then
+\(S\cap V_{\operatorname{supp}p}=\langle p\rangle\).
+\end{proposition}
+\begin{proof}
+By the discussion above, it suffices to exclude the full plane. Because
+\(p\) is crossing, \(S\cap W\) contains no light word, so its nonzero
+words have weight at least eight. By \eqref{eq:plane-hull}, \(h\) is 0,
+2, or 6.
+
+If \(h=2\), then \(q=1\) and \(N\) is a line inside the hull of \(C\).
+Its nonzero word has weight six, so it is a light word supported on
+\(W\), contradicting the choice of \(p\).
+
+If \(h=6\), then \(q=3\), and \(S\cap W\) is a three-dimensional space on
+nine coordinates whose seven nonzero words have weight at least eight.
+Their total weight is at least 56, while the counting at the start of
+the proof of Lemma~\ref{lem:plane-cap} bounds it by 54.
+
+If \(h=0\), then \(q=0\) and \(N=0\), and \(C\) is one of the 15
+hull-zero classes. For these classes the extension search of
+Section~\ref{sec:search} considers every admissible pair \((A_6,A_7)\),
+including \(A_6=A_7=0\). Each profile is excluded either by a separate
+profile test or by a completed search; the searches cover 72,827
+first-image cases, and none yields an extension. The verification
+program checks both sets of records and their coverage of all allowed
+pairs.
+\end{proof}
+
+From now on, \(p\) is a crossing word of weight eight, so
+\(R=\langle Z^8\rangle\). The following consequence is used as a screen
+in Section~\ref{sec:rank-one}.
+
+\begin{corollary}[Recentering]\label{cor:recenter}
+Let \(p\) be a crossing word, and let \(n\in S\cap W\) have weight eight.
+Then \(S\cap V_{\operatorname{supp}n}=\langle n\rangle\).
 \end{corollary}
+\begin{proof}
+Put \(A=\operatorname{supp}n\) and \(B=A^c\supseteq T\). Because \(p\) is
+crossing, no light word is supported inside \(A\subseteq T^c\), so if \(S\cap V_A\) has rank two, it
+is a full plane by the type list. Lemma~\ref{lem:plane-cap} then gives
+\(\dim(S\cap V_B)\leq2\). Applying \eqref{eq:plane-hull} with \(n\) in
+place of \(p\), the shortened centralizer on \(B\) has hull dimension
+\(2\dim(S\cap V_B)\in\{2,4\}\), since \(p\in S\cap V_B\). No class has
+hull dimension four. In a hull-two class, \(S\cap V_B\) is the line
+spanned by \(p\), which would be a hull word of weight eight rather than
+six.
+\end{proof}
 
 %=====================================================================
 \section{The rank-one type}\label{sec:rank-one}
@@ -1584,12 +1680,11 @@ equations force \(\ker M=K\) and \(\ker\tau=N\).
 
 \subsection{Two screens}
 
-\emph{Recentering.} By Corollary~\ref{cor:rank-one-everywhere}, the
-stabilizer supported on any weight-eight word has rank one. If a
-weight-eight word of \(N\subseteq S\cap W\) has another independent word
-of \(N\) supported inside its support, then recentering on that word
-gives a rank-two local stabilizer, which is already excluded. Such
-spaces \(N\) need no search; all other \(N\)'s proceed to the search.
+\emph{Recentering.} If a weight-eight word of \(N\subseteq S\cap W\)
+has another independent word of \(N\) supported inside its support, then
+the stabilizer supported on that word has rank two, contradicting
+Corollary~\ref{cor:recenter}. Such spaces \(N\) need no search; all
+other \(N\)'s proceed to the search.
 
 \emph{A binary projection filter.} The isotropic \(q=3,h=5\) case also
 admits a necessary binary projection filter without fixing a particular
@@ -1648,39 +1743,41 @@ that excludes it, and the size of the corresponding computation.
 \begin{table}[htbp]
 \centering\small
 \renewcommand{\arraystretch}{1.12}
-\caption{The cases of the proof of Theorem~\ref{thm:main}. The four
-rank-two types use the 56 dimension-six shortened-code classes; the
-rank-one kernel cases \((q,t,h)\) use the dimension-five classes of
-hull dimension one, three, and five.}
+\caption{The cases of the proof of Theorem~\ref{thm:main}. The full
+plane uses the 56 dimension-six shortened-code classes; the rank-one
+kernel cases \((q,t,h)\) use the dimension-five classes of hull
+dimension one, three, and five.}
 \label{tab:map}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.55cm}l@{}}\toprule
 Case&How it is excluded&Classes or cases&Where\\\midrule
 Stabilizer words of weight \(1\)--\(5\)&Split-coset integer certificates; purity follows&5 certificates&Prop.~\ref{prop:17-enumerator}\\
-No weight-eight word&Integer certificate with \(A_8=0\)&1 certificate&Prop.~\ref{prop:17-enumerator}\\
+Few weight-eight words&Two exact weight identities give \(A_8\geq120\)&None&Lemma~\ref{lem:identities}\\
+No crossing word&Counting around the light words&None&Lemma~\ref{lem:crossing}\\
 Local rank \(r\geq3\)&Nine-coordinate dimension bound&None&Lemma~\ref{lem:nine-bound}\\
 Shortened codes&Complete classifications&32,865 classes (dim.~5); 56 classes (dim.~6)&Section~\ref{sec:classification}\\\midrule
-Rank two, \((6,6,8)\)&Counting leaves 48 of 56; no \(Z\)-only tuple passes&641 first-image cases&Prop.~\ref{prop:17-mixed}\\
-Rank two, \((6,8,8)\)&Counting leaves 52 of 56; searches for each weight profile&1,950 first-image cases&Prop.~\ref{prop:17-mixed}\\
-Rank two, \((7,7,8)\)&Counting leaves 52 of 56; extension searches&650 first-image cases&Prop.~\ref{prop:17-mixed}\\
-Rank two, \((8,8,8)\), hull \(2,6\)&Hull identities; fixed-kernel searches, \(q=1,3\)&41 classes; 1,375 fixed-kernel problems&Prop.~\ref{prop:17-plane}\\
-Rank two, \((8,8,8)\), hull \(0\)&Profile exclusions and extension searches&15 classes; 72,827 first-image cases&Prop.~\ref{prop:17-plane}\\\midrule
+Rank two, mixed types&A light word inside \(T\)&None&Section~\ref{sec:crossing}\\
+Full plane, hull \(2\)&Hull words have weight six&33 classes&Prop.~\ref{prop:crossing}\\
+Full plane, hull \(6\)&Weight count \(56>54\)&None&Prop.~\ref{prop:crossing}\\
+Full plane, hull \(0\)&Profile exclusions and extension searches&15 classes; 72,827 first-image cases&Prop.~\ref{prop:crossing}\\\midrule
 Rank one, \(q=4\)&Parity and isotropy&None&Lemma~\ref{lem:qthree}\\
 Rank one, \((1,0,1)\), \((2,2,1)\), \((2,0,3)\)&Fixed-kernel extension searches&32,747 classes; 2,419,796 records&Prop.~\ref{prop:17-rankone}\\
-Rank one, \((3,2,3)\)&Recentering screen; fixed-kernel searches&5,995 classes; 101,075 cases&Prop.~\ref{prop:17-rankone}\\
-Rank one, \((3,0,5)\)&Recentering screen; binary projection filter; searches&118 classes; 7,065 searched \(N\)-orbits&Prop.~\ref{prop:17-rankone}\\\bottomrule
+Rank one, \((3,2,3)\)&Recentering screen (Cor.~\ref{cor:recenter}); fixed-kernel searches&5,995 classes; 101,075 cases&Prop.~\ref{prop:17-rankone}\\
+Rank one, \((3,0,5)\)&Recentering screen (Cor.~\ref{cor:recenter}); binary projection filter; searches&118 classes; 7,065 searched \(N\)-orbits&Prop.~\ref{prop:17-rankone}\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Suppose \(S\) is a \(\qc{17,3,d}\) code with \(d\geq6\). Even if \(S\)
 is initially assumed degenerate, Proposition~\ref{prop:17-enumerator}
-shows that \(S\) is pure to distance six and contains a weight-eight
-stabilizer word. Lemma~\ref{lem:nine-bound} and the local normal forms
-of Section~\ref{sec:types} reduce the code to the five types listed
-there, and Section~\ref{sec:classification} proves that the
-shortened-code classifications are complete.
-Propositions~\ref{prop:17-mixed} and \ref{prop:17-plane} exclude the
-rank-two types, while Lemma~\ref{lem:qthree}, the five kernel cases, and
+shows that \(S\) is pure to distance six, and
+Lemmas~\ref{lem:identities} and~\ref{lem:crossing} give a crossing
+stabilizer word \(p\) of weight eight. Lemma~\ref{lem:nine-bound} and
+the local normal forms of Section~\ref{sec:types} reduce the local
+stabilizer on its support to the five types listed there, and
+Section~\ref{sec:classification} proves that the shortened-code
+classifications are complete. Proposition~\ref{prop:crossing} excludes
+the rank-two types at \(p\), while Lemma~\ref{lem:qthree}, the five
+kernel cases, Corollary~\ref{cor:recenter}, and
 Proposition~\ref{prop:17-rankone} exhaust the rank-one type. Hence no
 such code exists. Since a \(\qc{17,3,5}\) code exists \cite{grassl},
 \(d_{\max}(17,3)=5\).
@@ -1691,11 +1788,13 @@ Data availability), and \pathcode{REPRODUCING.md} lists the commands to
 run.
 
 \emph{Standalone checks.} The programs in \pathcode{verification/}
-recheck the six certificates of Proposition~\ref{prop:17-enumerator} and
-its ordinary identity, a further certificate excluding minimum
-stabilizer weight at least nine, and thirteen local weight-count
-certificates for the profile restrictions of the mixed rank-two types.
-They also verify the \(\qc{17,3,5}\) construction by complete
+recheck the five certificates of Proposition~\ref{prop:17-enumerator}
+and the multipliers that give \eqref{eq:light-budget}. The checker
+\pathcode{verification/check_crossing.py} verifies the identities of
+Lemma~\ref{lem:identities} in exact arithmetic, recomputes the hulls of
+the 56 dimension-six classes and the weights of their hull words, and
+repeats the finite counts in Lemmas~\ref{lem:crossing}
+and~\ref{lem:plane-cap}. The programs also verify the \(\qc{17,3,5}\) construction by complete
 centralizer enumeration and recheck the local classifications of
 Section~\ref{sec:local-classifications}.
 
@@ -1715,9 +1814,7 @@ kernels, and singular Gram matrices. Their stabilizers and centralizers
 are constructed explicitly, and their ranks, commutation, and minimum
 distances are checked by enumeration. The complementary-image algorithm
 is compared with direct enumeration on small examples, including
-assignments with nonzero diagonal entries; for the mixed rank-two cases,
-these comparisons cover 189,860 tuples across 1,804 fixed-tuple and
-distance-threshold instances. Separate C implementations are compared on
+assignments with nonzero diagonal entries. Separate C implementations are compared on
 common inputs, and tests with deliberately incomplete or inconsistent
 records verify that they are not accepted as complete exclusions.
 
