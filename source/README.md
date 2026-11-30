@@ -12,6 +12,6 @@
 - `benchmarks/`: timing comparisons, with results in `../results/benchmarks/`.
 
 The search records themselves are in the Zenodo evidence archive
-([doi:10.5281/zenodo.23904905](https://doi.org/10.5281/zenodo.23904905)), which
+([doi:10.5281/zenodo.23897639](https://doi.org/10.5281/zenodo.23897639)), which
 places the database at `source/evidence/search_records.sqlite`. Commands are in
 [REPRODUCING.md](../REPRODUCING.md).

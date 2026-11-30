@@ -91,7 +91,7 @@ crossing-word and plane-cap lemmas. Reports go to `audit/`.
 ### Saved searches
 
 The search records are in the evidence archive on Zenodo,
-[doi:10.5281/zenodo.23904905](https://doi.org/10.5281/zenodo.23904905).
+[doi:10.5281/zenodo.23897639](https://doi.org/10.5281/zenodo.23897639).
 Extract both archives in a separate directory and run from its root:
 
 ```sh

@@ -194,7 +194,7 @@ def check(path):
 
 if __name__ == "__main__":
     files = sys.argv[1:] or sorted(
-        (Path(__file__).resolve().parent / "certificates").glob("*.json"))
+        (Path(__file__).resolve().parent / "certificates").rglob("*.json"))
     print("checking", len(files), "files")
     assert files, "no certificate files found"
     for p in files:

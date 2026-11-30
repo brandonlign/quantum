@@ -50,6 +50,6 @@ expected output. Recorded outputs are in `results/`.
 | `results/` | recorded outputs of the checks; large reports are gzipped |
 
 The full evidence archive for the [[17,3,6]] searches is on Zenodo,
-[doi:10.5281/zenodo.23904905](https://doi.org/10.5281/zenodo.23904905).
+[doi:10.5281/zenodo.23897639](https://doi.org/10.5281/zenodo.23897639).
 
 Papers and data: CC BY 4.0. Code: MIT. See [LICENSES.md](LICENSES.md).
