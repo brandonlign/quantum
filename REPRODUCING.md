@@ -86,7 +86,8 @@ These take a few seconds. `replay_certificates.py` checks the exact
 enumerator certificates (purity and the light-word bound) using only the
 standard library. `check_crossing.py` checks the two weight identities, the
 hulls of the 56 dimension-six shortened codes and the counts behind the
-crossing-word and plane-cap lemmas. Reports go to `audit/`.
+crossing-word, plane-cap and three-dimensional kernel lemmas. Reports go
+to `audit/`.
 
 ### Saved searches
 

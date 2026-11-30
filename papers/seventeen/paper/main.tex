@@ -1464,68 +1464,48 @@ seven nonzero words are nonzero at that coordinate. Hence every
 three-dimensional \(Q\leq S\cap V_B\) has total weight at most
 \(9\cdot6=54\).
 
-\emph{Odd case.} Suppose \(S\cap V_B\) contains a word of odd weight, and
-choose \(Q\) through it. Weight parity is linear on \(Q\) by
-\eqref{eq:polar}, so \(Q\) has four odd words and three nonzero even
-words. A word that is not light has weight at least nine if odd and
-eight if even, and each of the at most two light words lowers this
-bound by two. The total weight of \(Q\) is therefore at least
-\(4\cdot9+3\cdot8-4=56>54\).
+In such a space \(Q\), let \(o\) count odd words and \(\ell\)
+count words of weight six or seven. The seven nonzero words contribute
+at least \(56+o-2\ell\) in total: start at eight for each even word
+and nine for each odd word, subtracting two per light word.
+As \(\ell\leq2\), the bound \(56+o-2\ell\leq54\) gives \(o\leq2\).
+Weight parity is linear on \(Q\), so \(o\) is zero or four.
+Thus \(o=0\) and \(\ell\geq1\). Every word in \(S\cap V_B\) lies in
+some such \(Q\), so every word there is even. Also, at least one
+light stabilizer word exists. The identity~\eqref{eq:id-light}
+leaves no shadow words of weight at most three and at most one
+of weight four.
 
-\emph{Even case.} Otherwise every word of \(S\cap V_B\) is even. If
-\(s,s'\in S\) agree on \(A\), then \(s+s'\in S\cap V_B\), and
-\eqref{eq:polar} gives \(\varepsilon(s)=\varepsilon(s')\). Thus
-\(\varepsilon\) induces a linear functional on \(\pi_A(S)\). Extend it to
-\(V_A\) and represent it by some \(u\in V_A\). Then
-\(\langle u,s\rangle=\varepsilon(s)\) for every \(s\in S\), so \(u\) lies
-in the shadow, and so does \(u+c\) for every \(c\in S^\perp\cap V_A\). By
-Lemma~\ref{lem:shorten}, \(\dim(S^\perp\cap V_A)=2+\dim(S\cap
-V_B)\geq5\). Let \(K\) be the given plane, and choose a five-dimensional
-\(H\) with \(K\leq H\leq S^\perp\cap V_A\).
+The parity functional on \(S\) vanishes on \(S\cap V_B\), so it
+factors through \(\pi_A(S)\). Extend it to \(V_A\), representing it
+by the bracket with some \(u\in V_A\). Then \(u\) is in the shadow.
+By Lemma~\ref{lem:shorten}, \(\dim(S^\perp\cap V_A)=
+2+\dim(S\cap V_B)\geq5\). Choose a five-dimensional subspace \(H\)
+there containing the given plane \(K\). All 32 words of \(u+H\)
+are shadow words supported on \(A\).
 
-We first determine \(H\). Its 31 nonzero words have weight at least six,
-so their total weight is at least 186. If some coordinate projection of
-\(H\) had rank at most one, at most 16 words would be nonzero there and
-at most 24 at each other coordinate, for a total of at most
-\(7\cdot24+16=184\). So every coordinate carries exactly 24 nonzero
-words, the total is 192, and the counts \(a_6,a_7,a_8\) of words of each
-weight satisfy \(a_7+2a_8=6\). For each of the 28 pairs of coordinates,
-the projection of \(H\) onto that pair has a nonzero kernel. A nonzero
-word vanishing on two coordinates has weight six and vanishes on only
-one pair, so \(a_6\geq28\). This forces \(a_6=28\), \(a_7=0\), and
-\(a_8=3\). It also shows that each pair kernel has exactly one nonzero
-word, so \(H\) maps onto \(V_{\{i,j\}}\) for every pair \(\{i,j\}\).
+Count the pairs of sites on which a word of \(u+H\) vanishes.
+Projection of \(H\) to any pair of sites has a nonzero kernel:
+it maps five bits to four. A nonzero word cannot vanish on
+three sites, by purity. The 28 pairs therefore require disjoint
+sets of nonzero kernel words. There are at most 28 available,
+since the three nonzero words of \(K\) vanish nowhere. Each
+kernel consequently has size two, so the projection to each
+pair is surjective and exactly two words of \(u+H\) vanish
+there. This gives \(2\binom82=56\) word--pair incidences.
 
-The three words of \(K\) are nonzero at every coordinate, so \(K\)
-projects bijectively onto each coordinate \(\F^2\). After a local
-Clifford operation at each coordinate, \(K=\{I^8,X^8,Y^8,Z^8\}\). The 32
-shadow words of \(u+H\) split into eight cosets of \(K\). For a coset
-\(v+K\) and a letter \(\lambda\), let \(z_\lambda\) be the number of
-coordinates where \(v\) has letter \(\lambda\). The four words
-\(v+\lambda^8\) then have weights \(8-z_\lambda\), and
-\(z_I+z_X+z_Y+z_Z=8\). Since shadow words have weight at least three,
-every \(z_\lambda\leq5\). Let \(f\) and \(g\) be the numbers of these 32
-values equal to four and five; then \(f+2g\leq2\).
-
-For \(\kappa\in K\), we have \(\varepsilon(\kappa)=0\),
-\(\langle u,\kappa\rangle=\varepsilon(\kappa)=0\), and
-\(\langle H,\kappa\rangle=0\). By \eqref{eq:polar}, the four words of
-each coset have the same parity, so the four values \(z_\lambda\) of a
-coset have the same parity. Their sum of \(\binom{z_\lambda}{2}\) is
-then determined by the multiset: an even coset is \(\{2,2,2,2\}\),
-\(\{4,2,2,0\}\) or \(\{4,4,0,0\}\), with sum \(4+4\cdot\#\{z=4\}\); an
-odd coset is \(\{3,3,1,1\}\) or \(\{5,1,1,1\}\), with sum
-\(6+4\cdot\#\{z=5\}\). If \(e\) cosets are even, the total over all 32
-words is
-\[
- \sum\binom{z}{2}=48-2e+4(f+g).
-\]
-On the other hand, this total counts pairs of a word in \(u+H\) and a
-pair of coordinates on which it vanishes. Because \(H\) maps onto every
-pair of coordinates, exactly two words of \(u+H\) vanish on each of the
-28 pairs, and the total is 56. Since \(f+g\leq2\), equality requires
-\(e=0\) and \(f+g=2\). But with \(e=0\) there are no fours, so \(g=2\)
-and \(f+2g=4>2\), a contradiction.
+Now partition \(u+H\) into its eight quartets modulo \(K\).
+At each site exactly one word in a quartet vanishes, since
+\(K\) projects bijectively to every site. The four zero counts
+in a quartet therefore sum to eight. They have the same parity:
+\(K\) has even weight and commutes with both \(u\), by the
+shadow condition, and \(H\), since \(K\subseteq S\).
+If all four counts are at most three, their sorted pattern
+is \((2,2,2,2)\) or \((1,1,3,3)\), contributing at most six
+word--pair incidences. At most one shadow word can have four
+zeros, and none can have more. In that exceptional quartet,
+the counts are \((0,2,2,4)\), giving eight incidences. The
+total is therefore at most \(7\cdot6+8=50\), a contradiction.
 \end{proof}
 
 \subsection{The local stabilizer of a crossing word}
@@ -1627,14 +1607,13 @@ outside \(R\), each of weight at least six, and \(Z^8\) has weight
 eight. If \(O\) words have odd weight, this gives
 \(\sum\wt(w)\geq188+O\), forcing \(O\leq4\).
 
-Weight parity is a quadratic form on \(\F^5\). Any nonzero such form
-takes the value one at least eight times: the Gauss-sum formula used in
-Lemma~\ref{lem:nine-bound} bounds the sum of a nontrivial quadratic form
-above by 16, while a nonzero linear form has sum zero. Hence weight
-parity vanishes on \(H\), making \(H\) isotropic by \eqref{eq:polar}.
-Because \(H\cap S=R\), the quotient \(H/R\) embeds as a four-dimensional
-isotropic subspace of the six-dimensional logical symplectic space,
-contradicting the fact that its maximum isotropic dimension is three.
+If \(a,b\in H\) anticommute, consider the eight cosets of the
+plane they span. By~\eqref{eq:polar}, the sum of the four
+weight parities on \(x,x+a,x+b,x+a+b\) is \(\langle a,b\rangle=1\).
+Each coset would therefore contain an odd word. This contradicts
+the bound of four, so \(H\) is isotropic. Because \(H\cap S=R\),
+the quotient \(H/R\) would then be a four-dimensional isotropic
+subspace of the six-dimensional logical space, which is impossible.
 \end{proof}
 
 By \eqref{eq:hull}, \(h=2q-t-1\geq0\), which forces \(q\geq1\). The
@@ -1793,8 +1772,8 @@ and the multipliers that give \eqref{eq:light-budget}. The checker
 \pathcode{verification/check_crossing.py} verifies the identities of
 Lemma~\ref{lem:identities} in exact arithmetic, recomputes the hulls of
 the 56 dimension-six classes and the weights of their hull words, and
-repeats the finite counts in Lemmas~\ref{lem:crossing}
-and~\ref{lem:plane-cap}. The programs also verify the \(\qc{17,3,5}\) construction by complete
+repeats the finite counts in Lemmas~\ref{lem:crossing},
+\ref{lem:plane-cap} and~\ref{lem:qthree}. The programs also verify the \(\qc{17,3,5}\) construction by complete
 centralizer enumeration and recheck the local classifications of
 Section~\ref{sec:local-classifications}.
 

@@ -6,6 +6,7 @@
 3. Hull dimensions of the 56 dimension-six shortened-code classes, and the
    weights of the nonzero hull words in the hull-two classes.
 4. The finite case analyses in the crossing-word and plane-cap lemmas.
+5. The coset parity identity in the three-dimensional kernel bound.
 
 Standard library only.  Usage: python3 verification/check_crossing.py
 """
@@ -179,48 +180,51 @@ def check_plane_cap_counts():
             cnt += v != 0
         best = max(best, cnt)
     assert best == 6 and 9 * best == 54
-    assert 4 * 9 + 3 * 8 - 4 == 56
-    # Five-dimensional H on eight coordinates.
-    assert 7 * 24 + 16 == 184 < 31 * 6 == 186 and 8 * 24 == 192
-    sols = [(a6, a7, a8) for a6 in range(32) for a7 in range(32)
-            for a8 in range(32) if a6 + a7 + a8 == 31
-            and 6 * a6 + 7 * a7 + 8 * a8 == 192 and a6 >= 28]
-    assert sols == [(28, 0, 3)], sols
-    # Quartets: four values z <= 5 of one parity summing to 8.
-    table = {}
-    for z in product(range(6), repeat=4):
-        if sum(z) != 8 or len({v % 2 for v in z}) != 1:
+    # Weight profiles of Q (weights 6..9 on nine coordinates, at most two
+    # light words, total <= 54, odd count 0 or 4): no odd words, l >= 1.
+    profiles = set()
+    for a in product(range(8), repeat=4):       # counts at weights 6, 7, 8, 9
+        if sum(a) != 7 or a[0] + a[1] > 2 or a[1] + a[3] not in (0, 4):
             continue
-        s = sum(comb(v, 2) for v in z)
-        even = z[0] % 2 == 0
-        expect = 4 + 4 * z.count(4) if even else 6 + 4 * z.count(5)
-        assert s == expect, z
-        table[tuple(sorted(z))] = s
-    assert sorted(table) == [(0, 0, 4, 4), (0, 2, 2, 4), (1, 1, 1, 5),
-                             (1, 1, 3, 3), (2, 2, 2, 2)]
-    # Eight quartets with total sum 56 and f + 2g <= 2: impossible.
-    quartets = list(table)
-    feasible = []
+        if 6 * a[0] + 7 * a[1] + 8 * a[2] + 9 * a[3] <= 54:
+            profiles.add(a)
+    assert profiles == {(1, 0, 6, 0), (2, 0, 5, 0)}, profiles
+    # With A6 + A7 >= 1, the light identity leaves Sh0..Sh3 = 0, Sh4 <= 1.
+    shadows = [s for s in product(range(3), repeat=5)
+               if 1 + sum(c * x for c, x in zip((44, 16, 9, 2, 1), s)) <= 2]
+    assert shadows == [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)], shadows
+    # H: 28 pair kernels, disjoint, from the 31 - 3 words that vanish somewhere.
+    assert comb(8, 2) == 31 - 3 == 28
+    # Quartets mod K: four zero counts of one parity summing to 8, at most
+    # one count equal to 4 and none larger.
+    table = {}
+    for z in product(range(5), repeat=4):
+        if sum(z) != 8 or len({v % 2 for v in z}) != 1 or z.count(4) > 1:
+            continue
+        table[tuple(sorted(z))] = sum(comb(v, 2) for v in z)
+    assert table == {(2, 2, 2, 2): 4, (1, 1, 3, 3): 6, (0, 2, 2, 4): 8}, table
+    assert 7 * 6 + 8 == 50 < 2 * comb(8, 2) == 56
+    return "quartets give at most 50 incidences; 56 are needed"
 
-    def rec(i, start, tot, f, g):
-        if f + 2 * g > 2:
-            return
-        if i == 8:
-            if tot == 56:
-                feasible.append(1)
-            return
-        for j in range(start, len(quartets)):
-            q = quartets[j]
-            rec(i + 1, j, tot + table[q], f + q.count(4), g + q.count(5))
-    rec(0, 0, 0, 0, 0)
-    assert not feasible
-    assert 2 * comb(8, 2) == 56
-    return "no eight quartets reach 56 within the shadow budget"
+
+def check_coset_parity():
+    # One coordinate: wt parities on x, x+a, x+b, x+a+b sum to <a,b>.  Summing
+    # over coordinates, every coset of an anticommuting pair has an odd word,
+    # so a five-dimensional H would have at least 8 > 4 odd words.
+    nz = lambda v: int(v != (0, 0))
+    plus = lambda u, v: (u[0] ^ v[0], u[1] ^ v[1])
+    pts = [(0, 0), (1, 0), (0, 1), (1, 1)]
+    for x, a, b in product(pts, repeat=3):
+        par = nz(x) ^ nz(plus(x, a)) ^ nz(plus(x, b)) ^ nz(plus(plus(x, a), b))
+        assert par == (a[0] & b[1]) ^ (a[1] & b[0])
+    assert 2 ** 5 // 4 == 8 > 4
+    return "each coset of an anticommuting pair has an odd word; 8 > 4"
 
 
 def main():
     for check in (check_light_budget, check_identities, check_classes,
-                  check_crossing_counts, check_plane_cap_counts):
+                  check_crossing_counts, check_plane_cap_counts,
+                  check_coset_parity):
         print(f"{check.__name__}: {check()}")
     print("PASS")
 
