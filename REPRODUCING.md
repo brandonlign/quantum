@@ -54,20 +54,19 @@ cannot contain the self-dual subcode its construction needs. See
 PYTHON="$PWD/.venv/bin/python" bash verification/release16/replay.sh
 ```
 
-This takes about 25 minutes on an Apple M3. It checks the Farkas
-certificates and the parity identity, runs positive controls on a known
-[[16,4,5]] code, runs the complete searches for m = 6 and 7 by two methods, and
-spot-checks m = 8 and 9. The options add the rest of the proof:
+This takes about three minutes on an Apple M3. It checks the five Farkas
+certificates and the parity identity, then runs the label check: for every
+class in `census/cells.json` it lists the label sets (ten in all) and checks an
+anticommuting pair for each, after a positive control on a known [[16,4,5]]
+code. The options add the rest:
 
 | Option | Adds | Time |
 |---|---|---|
 | `--census` | completeness of `census/cells.json` (needs pynauty) | minutes |
-| `--full` | the complete m = 8 search and the SAT runs for m = 7, 8 | 17 core-hours |
-| `--all` | `--census`, `--full` and both complete m = 9 searches | 45 core-hours |
+| `--search` | the second check: a direct DFS and SAT search for the extension map, m = 6 to 9 | 45 core-hours |
 
-Every search fails the script unless every class is excluded, and a search
-stopped by a node limit counts as not excluded. Logs of the complete runs are
-in `verification/release16/search/logs/`.
+The second check is not needed for the proof. Its logs are in
+`verification/release16/search/logs/`.
 
 ## [[17,3,6]]: nonexistence
 

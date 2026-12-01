@@ -19,7 +19,6 @@ CASES = [
     ('w4_A4ge2', [(4, ['ZZZZ'])], {}, (4, 2), 'S contains ZZZZ and A4 >= 2'),
     ('w5_pure', [(5, ['ZZZZZ'])], {1: 0, 2: 0, 3: 0, 4: 0}, None,
      'A1=A2=A3=A4=0 and S contains a weight-5 word (WLOG ZZZZZ)'),
-    ('minwt10', [], {w: 0 for w in range(1, 10)}, None, 'A1..A9 = 0 (stabilizer minimum weight >= 10)'),
 ]
 
 

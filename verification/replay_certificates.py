@@ -59,7 +59,7 @@ def main():
     assert __debug__, 'Assertions must remain enabled; run without -O'
     total = 0
     for group, checker, expected in [
-        ('16', 'check_certificates.py', 6),
+        ('16', 'check_certificates.py', 5),
         ('17', 'check_certificates.py', 5),
     ]:
         paths = sorted((HERE/'certificates'/group).glob('*.json'))

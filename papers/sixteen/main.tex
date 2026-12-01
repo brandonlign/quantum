@@ -41,20 +41,18 @@
 \begin{abstract}
 We show that seventeen is the smallest number of physical qubits for a
 binary stabilizer code that encodes five logical qubits with minimum
-distance five. The main result is the lower bound: no binary
-\(\qc{16,5,5}\) stabilizer code exists, pure or degenerate. Integer
-certificates for refined weight enumerators show first that such a code
-would be pure and that its lightest nonzero stabilizer would have weight
-between \(6\) and \(9\). Shortening the code on the support of a
-lightest stabilizer leaves a small additive code in one of \(3{,}957\)
-equivalence classes. The rest of the code then gives a linear map that
-must satisfy a simple weight condition. A complete computer search,
-carried out by two separately written methods for every class, shows
-that no such map exists. For the upper bound, we give twelve explicit
-generators of a pure \(\qc{17,5,5}\) code whose distance can be checked
-in seconds. Previously, Grassl's tables left both \(\qc{16,5}\) and
-\(\qc{17,5}\) open between distance four and five; our results settle
-both entries, giving best distances \(4\) and \(5\).
+distance five. The main result is that no binary \(\qc{16,5,5}\)
+stabilizer code exists, pure or degenerate. Integer certificates for
+refined weight enumerators show that such a code would be pure, and its
+lightest nonzero stabilizer would have weight \(m\) between \(6\) and
+\(8\). Shortening on a lightest stabilizer leaves an additive code in one
+of \(3{,}914\) known classes. The single-qubit \(Z\) operators on the
+support of that stabilizer then receive labels that must satisfy simple
+weight conditions. A short search finds ten label sets that meet them,
+and each one would force two stabilizers to anticommute. For the upper
+bound, we give twelve explicit generators of a pure \(\qc{17,5,5}\) code.
+Grassl's tables left both \(\qc{16,5}\) and \(\qc{17,5}\) open between
+distance four and five; these results settle both entries.
 \end{abstract}
 
 \noindent\textbf{Keywords:} quantum error correction; stabilizer codes; additive
@@ -127,7 +125,7 @@ The proof of Theorem~\ref{thm:main} is by contradiction. Assume a
 \(\qc{16,5,5}\) code \(S\) exists. The argument proceeds in three steps,
 summarized in Figure~\ref{fig:flow}.
 
-\emph{Step 1: rule out light stabilizers.} A distance-five code may
+\emph{Step 1: bound the stabilizer weights.} A distance-five code may
 still contain stabilizers of weight below five. Fixing a hypothetical
 light stabilizer, we count stabilizers by their weight on its support
 and outside it. Linear identities connect these counts to the
@@ -135,25 +133,32 @@ centralizer and to a parity-shifted coset called the \emph{shadow}, giving
 linear systems with no nonnegative solution. Each infeasibility is
 proved by an explicit list of integer multipliers, checkable in exact
 arithmetic. Together with one congruence modulo \(4096\), this proves
-that \(S\) is pure and has minimum stabilizer weight
-\(m\in\{6,7,8,9\}\).
+that \(S\) is pure and that its nonzero stabilizers have weight at least
+six. A known nonexistence theorem for additive codes of length fifteen
+\cite{bierbrauer15} rules out the case where all of them have weight at
+least nine. So the minimum stabilizer weight is \(m\in\{6,7,8\}\).
 
 \emph{Step 2: split the code across a lightest stabilizer.} Fix a
 stabilizer \(p\) of minimum weight \(m\) with support \(T\). Keeping
 only centralizer operators that act trivially (as the identity \(I\)) on
 \(T\), and dropping the coordinates in \(T\), leaves a \emph{shortened
 code} \(C\) on the remaining \(16-m\) qubits. Up to equivalence, \(C\)
-must lie in one of \(3{,}957\) known classes, which we rebuild and
+must lie in one of \(3{,}914\) known classes, which we rebuild and
 certify complete. The remaining centralizer operators define a linear
 map \(M\) from local operators on \(T\) to \emph{cosets} of \(C\)
 (shifted copies \(w+C\)). Purity forces every nonidentity local operator
 of weight \(j\) to map to a coset whose lightest word has weight at
 least \(5-j\).
 
-\emph{Step 3: search every class.} For each of the \(3{,}957\) classes,
-a complete computer search looks for such a map \(M\) and finds none.
-Every class is checked by two separately written methods. On the data of
-a known \(\qc{16,4,5}\) code, every program finds a valid map.
+\emph{Step 3: label the qubits of \(T\).} Each single-qubit operator
+\(Z_i\) on \(T\) receives a label, the coset \(\xi_i=M(Z_i)\). The
+labels add up to zero, and Step~2 gives one weight condition for every
+subset of them. A computer search over all \(3{,}914\) classes finds
+only ten label sets that pass. For each of the ten we exhibit two
+operators outside \(T\) that would have to extend to two stabilizers that
+anticommute, which is impossible. On the data of a known
+\(\qc{16,4,5}\) code, the same program finds the code's real labels and
+no such pair.
 
 \begin{figure}[htbp]
 \centering
@@ -161,10 +166,10 @@ a known \(\qc{16,4,5}\) code, every program finds a valid map.
  box/.style={draw=black!60,fill=black!4,rounded corners=1pt,
  text width=4.1cm,minimum height=1.05cm,align=center,font=\small},
  node distance=0.5cm and 0.45cm]
-\node[box] (a) {Pure; minimum stabilizer weight \(m\in\{6,7,8,9\}\)};
-\node[box,right=of a] (b) {Shorten on a weight-\(m\) word:\\ \(C\) is one of \(3{,}957\) classes};
-\node[box,right=of b] (c) {The code gives a linear map \(M\) with a weight condition};
-\node[box,below=of c] (d) {Complete search: no class admits such a map};
+\node[box] (a) {Pure; minimum stabilizer weight \(m\in\{6,7,8\}\)};
+\node[box,right=of a] (b) {Shorten on a weight-\(m\) word:\\ \(C\) is one of \(3{,}914\) classes};
+\node[box,right=of b] (c) {Each \(Z_i\) on \(T\) gets a label;\\ purity gives weight conditions};
+\node[box,below=of c] (d) {Ten label sets pass; each forces two anticommuting stabilizers};
 \node[box,left=of d] (e) {No \(\qc{16,5,{\geq}5}\) code};
 \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
 \end{tikzpicture}
@@ -189,13 +194,15 @@ Table~1 gives
 leaving \(K=2^5=32\) open. Lai \cite{lai} develops refined
 weight-enumerator tests, which do not decide this case either
 \cite[Section~\mbox{VII-D}]{lai}. Our proof uses neither method. It combines
-weight-enumerator certificates with a structural reduction and a finite
-search, in the spirit of the proof by Bierbrauer et al.\
+weight-enumerator certificates with a structural reduction and a short
+finite search, in the spirit of the proof by Bierbrauer et al.\
 \cite{bierbrauer} that no \(\qc{13,5,4}\) code exists. Weight-enumerator
 arguments have also settled the existence of several small codes of
 maximal distance \cite{hgs,hg}. Our proof builds on the
 classification of small additive codes of distance five by Grassl,
-Krotov, Sok and Sol\'e \cite{dodeca}, as well as the symplectic
+Krotov, Sok and Sol\'e \cite{dodeca}, on the nonexistence of an additive
+\([15,5,9]_4\) code proved by Bierbrauer et al.\ \cite{bierbrauer15},
+and on the symplectic
 description of stabilizer codes \cite{crss} and the quantum MacWilliams
 and shadow identities \cite{shorlaflamme,rains98,rains}. The same method also shows that no
 \(\qc{17,3,6}\) code exists; that proof, together with an
@@ -204,16 +211,16 @@ and shadow identities \cite{shorlaflamme,rains98,rains}. The same method also sh
 The rest of the paper is organized as follows.
 Section~\ref{sec:prelim} sets up the binary Pauli notation and proves
 two short lemmas. Section~\ref{sec:purity} proves Step~1,
-Sections~\ref{sec:shorten} and~\ref{sec:map} carry out Step~2, and
-Section~\ref{sec:search} performs Step~3. Section~\ref{sec:proof}
-assembles the proof of Theorem~\ref{thm:main} and explains how to rerun
-all computations. Section~\ref{sec:code} gives the \(\qc{17,5,5}\) code,
-proves Theorem~\ref{thm:code}, and deduces Corollary~\ref{cor:length}.
-Technical verification details are placed in
-Appendices~\ref{app:purity}--\ref{app:search}: the explicit Krawtchouk
-and shadow formulas, the six certificate multiplier lists, the parity
-calculation, the census completeness proof, the graph encoding, the
-symmetry-normalization proof, and the run-by-run search logs.
+Sections~\ref{sec:shorten} and~\ref{sec:map} carry out Step~2 and set up
+the labels, and Section~\ref{sec:labels} completes Step~3.
+Section~\ref{sec:proof} assembles the proof of Theorem~\ref{thm:main}
+and explains how to rerun all computations. Section~\ref{sec:code} gives
+the \(\qc{17,5,5}\) code, proves Theorem~\ref{thm:code}, and deduces
+Corollary~\ref{cor:length}. The appendices give the explicit Krawtchouk
+and shadow formulas, the five certificate multiplier lists and the
+parity calculation (Appendix~\ref{app:purity}), the census completeness
+proof (Appendix~\ref{app:census}), and the ten label sets with their
+anticommuting pairs (Appendix~\ref{app:pairs}).
 
 %=====================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -292,7 +299,7 @@ forms the quotient vector space \(W/C\).
 Symbol & Meaning \\\midrule
 \(S\) & Hypothetical \(\qc{16,5,{\geq}5}\) stabilizer code (\(11\)-dimensional isotropic subspace of \(V_{16}\)). \\
 \(S^\perp\) & Centralizer of \(S\): all \(16\)-qubit Pauli operators commuting with \(S\) (dimension \(21\)). \\
-\(m\) & Minimum weight of a nonzero stabilizer word in \(S\); Section~\ref{sec:purity} proves \(6\leq m\leq9\). \\
+\(m\) & Minimum weight of a nonzero stabilizer word in \(S\); Section~\ref{sec:purity} proves \(6\leq m\leq8\). \\
 \(p\) & Fixed stabilizer word of minimum weight \(m\), normalized to \(Z^m\) on \(T\). \\
 \(T\) & Support of \(p\): the \(m\) qubits \(\{0,\ldots,m-1\}\) where \(p\) is nontrivial. \\
 \(W\) & Operators acting as \(I\) on \(T\) (identified with \(V_{16-m}\) outside \(T\)). \\
@@ -301,6 +308,7 @@ Symbol & Meaning \\\midrule
 \(E\) & Local operators on \(T\) commuting with \(p\), modulo \(p\): \((p^\perp\cap V_T)/\langle p\rangle\), dimension \(2m-2\). \\
 \(\cost(e)\) & Cost of \(e=v+\langle p\rangle\in E\): \(\min\{\wt(v),\wt(v+p)\}\). \\
 \(M\) & Linear extension map \(E\to W/C=\F^{10}\) assigning each \(e\in E\) its outside-\(T\) coset. \\
+\(\xi_i\) & Label of qubit \(i\in T\): the syndrome \(M(Z_i)\in\F^{10}\). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -347,7 +355,7 @@ of \(S^\perp\), so it has weight at least \(t\).
 \section{Purity and the minimum stabilizer weight}\label{sec:purity}
 
 We show that a \(\qc{16,5,{\geq}5}\) code is pure to distance five
-and that its minimum stabilizer weight lies in \(\{6,7,8,9\}\). Purity
+and that its minimum stabilizer weight lies in \(\{6,7,8\}\). Purity
 turns the extension problem of Section~\ref{sec:map} into a weight
 inequality, and the bound \(m\geq6\) keeps the shortened codes of
 Section~\ref{sec:shorten} at length at most ten.
@@ -417,9 +425,7 @@ outside \(B\). From them we form the \emph{split weight enumerator}
  H_{a,b}=\sum_{P}P_a\,x_{P,b},
 \]
 which counts the stabilizer words in \(S\) of weight \(a\) on \(B\) and
-weight \(b\) outside. In case~(d) below there is no fixed block:
-\(w=0\), \(f=16\), and the variables are the global counts
-\(x_b=A_b\).
+weight \(b\) outside.
 
 Two linear transformations of \(H_{a,b}\) yield further nonnegative
 counts. First, the \emph{split MacWilliams identity} gives a linear
@@ -452,9 +458,7 @@ constraint is given a name for reference in Appendix~\ref{app:purity}:
  \(\sum_{a+b=j}H_{a,b}=0\), or \(A_4^{\geq2}\):
  \(-\sum_{a+b=4}H_{a,b}\leq-2\).
 \end{enumerate}
-In case~(d) there is no block, \(H_b=A_b\), and the constraints are
-named \(L_b\) and \(A_j\) in the same way. None of these constraints
-assumes purity. The condition \(H_{0,0}=1\) automatically enforces
+None of these constraints assumes purity. The condition \(H_{0,0}=1\) automatically enforces
 \(s_0\in S\). Indeed, the only coset of \(R\) in \(R^\perp\cap V_B\)
 containing a weight-\(0\) word is \(R=\{I^w,Z^w\}\) itself, so its
 pattern is the only one with \(P_0>0\); thus \(H_{0,0}=1\) forces \(R\)
@@ -476,13 +480,12 @@ of them occurs for a \(\qc{16,5,{\geq}5}\) code:
 \begin{enumerate}[label=(\alph*)]
 \item \(S\) contains a word of weight \(1\), \(2\) or \(3\);
 \item \(S\) contains a word of weight \(4\) and \(A_4\geq2\);
-\item \(A_1=\cdots=A_4=0\) and \(S\) contains a word of weight \(5\);
-\item \(A_1=\cdots=A_9=0\).
+\item \(A_1=\cdots=A_4=0\) and \(S\) contains a word of weight \(5\).
 \end{enumerate}
 \end{proposition}
 
-Table~\ref{tab:certs} summarizes the six certificates. The complete
-lists of integer multipliers for all six cases are given in
+Table~\ref{tab:certs} summarizes the five certificates. The complete
+lists of integer multipliers for all five cases are given in
 Appendix~\ref{app:purity}. Our checker rebuilds every constraint row
 from its name, recomputes the patterns \(\mathcal P_w\) by enumerating
 \(R^\perp\cap V_B\), and verifies both sign conditions in exact integer
@@ -490,18 +493,16 @@ arithmetic.
 
 \begin{table}[htbp]
 \centering\small
-\caption{The six infeasibility certificates. ``Columns'' is the number
+\caption{The five infeasibility certificates. ``Columns'' is the number
 of variables, ``rows'' the number of rows with a nonzero multiplier, and
-the last column is \(\nu h+\lambda g\). In case (d) there is no block,
-and the 17 variables are \(A_0,\ldots,A_{16}\).}\label{tab:certs}
+the last column is \(\nu h+\lambda g\).}\label{tab:certs}
 \begin{tabular}{@{}llrrr@{}}\toprule
 Case&Assumption&Columns&Rows&Right-hand side\\\midrule
 (a)&\(S\ni Z\)&16&6&\(-11{,}520\)\\
 (a)&\(S\ni ZZ\)&45&14&\(-374{,}784\)\\
 (a)&\(S\ni Z^3\)&42&15&\(-5{,}662{,}720\)\\
 (b)&\(S\ni Z^4\), \(A_4\geq2\)&78&26&\(-7{,}294{,}976\)\\
-(c)&\(S\ni Z^5\), \(A_1=\cdots=A_4=0\)&72&24&\(-8{,}192\)\\
-(d)&\(A_1=\cdots=A_9=0\)&17&15&\(-61{,}440\)\\\bottomrule
+(c)&\(S\ni Z^5\), \(A_1=\cdots=A_4=0\)&72&24&\(-8{,}192\)\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -523,21 +524,46 @@ with Lemma~\ref{lem:parity} completes Step~1.
 
 \begin{corollary}\label{cor:pure}
 A \(\qc{16,5,{\geq}5}\) code is pure to distance five, and the minimum
-weight \(m\) of its nonzero stabilizer words satisfies \(6\leq m\leq9\).
+weight \(m\) of its nonzero stabilizer words satisfies \(m\geq6\).
 \end{corollary}
 \begin{proof}
 Proposition~\ref{prop:certs}(a) gives \(A_1=A_2=A_3=0\), and (b) gives
 \(A_4\leq1\). By Lemma~\ref{lem:parity}, \(A_4\) is even, so \(A_4=0\).
 Thus no nonzero stabilizer word has weight at most four, while every
 word of \(S^\perp\setminus S\) has weight at least five; hence the code
-is pure to distance five. Then (c) excludes \(m=5\) and (d) excludes
-\(m\geq10\).
+is pure to distance five. Then (c) excludes \(m=5\).
+\end{proof}
+
+\subsection{Heavy stabilizers}
+
+An upper bound on \(m\) comes from classical coding theory. An
+\emph{additive \([n,k,d]_4\) code} in the sense of \cite{bierbrauer15} is
+an additive \((n,2^{2k},{\geq}d)_4\) code whose minimum nonzero weight is
+exactly \(d\) (Section~\ref{sec:prelim}).
+
+\begin{lemma}\label{lem:heavy}
+The minimum stabilizer weight of a \(\qc{16,5,{\geq}5}\) code satisfies
+\(m\leq8\).
+\end{lemma}
+\begin{proof}
+Suppose every nonzero word of \(S\) has weight at least nine. By
+Lemma~\ref{lem:parity-linear}, the weight parity \(\varepsilon\) is
+linear on \(S\), so the even-weight words form a subspace \(S_0\) of
+dimension at least ten. Its nonzero words have even weight at least
+nine, hence at least ten. Delete coordinates from a ten-dimensional
+subspace of \(S_0\) one at a time, each time choosing a coordinate in
+the support of a word of minimum weight. Each deletion lowers the
+minimum weight by exactly one, so we can stop when it equals nine, after
+at least one deletion. No nonzero word has become zero, so the dimension
+is still ten. Adding back zero coordinates up to length fifteen gives an
+additive \([15,5,9]_4\) code, which does not exist by
+\cite[Theorem~1.2]{bierbrauer15}.
 \end{proof}
 
 %=====================================================================
 \section{Shortening on a minimum-weight word}\label{sec:shorten}
 
-Fix a stabilizer word \(p\in S\) of minimum weight \(m\in\{6,7,8,9\}\),
+Fix a stabilizer word \(p\in S\) of minimum weight \(m\in\{6,7,8\}\),
 and let \(T\) be its support. After a qubit permutation and local Clifford operations, we may assume
 \(T=\{0,\ldots,m-1\}\) and \(p=Z^m\). Let \(W=V_{T^c}\) be the space of
 Pauli operators acting only on the remaining \(f=16-m\) qubits.
@@ -552,7 +578,7 @@ The only stabilizer words supported on \(T\) are \(0\) and \(p\):
 \end{lemma}
 \begin{proof}
 Let \(r=\dim(S\cap V_T)\) and suppose \(r\geq2\). By
-Corollary~\ref{cor:pure} and Lemma~\ref{lem:shorten}, \(S^\perp\cap W\)
+Corollary~\ref{cor:pure}, Lemma~\ref{lem:heavy} and Lemma~\ref{lem:shorten}, \(S^\perp\cap W\)
 is an additive \((16-m,2^{21-2m+r},{\geq}5)_4\) code. Any subspace of it
 of dimension \(23-2m\) is a
 \[
@@ -562,20 +588,13 @@ of dimension \(23-2m\) is a
 code, for \(m=6,7,8\) respectively. The lengthening census of
 Section~\ref{sec:census} constructs every additive code with these
 parameters and finds none, so this case does not occur.
-
-For \(m=9\), let \(q\in S\cap V_T\) be independent of \(p\). Both \(q\)
-and \(q+p\) are nonzero stabilizer words supported on \(T\), so by
-minimality of \(m\) both have weight nine. Hence on every qubit of \(T\)
-the letter of \(q\) is neither \(I\) nor \(Z\); it must be \(X\) or
-\(Y\). Then \(q\) anticommutes with \(Z\) on all nine qubits, so
-\(\langle q,p\rangle=1\), contradicting that \(S\) is isotropic.
 \end{proof}
 
 By Lemmas~\ref{lem:shorten} and~\ref{lem:rankone} (with \(r=1\)), the
 shortened centralizer \(C=S^\perp\cap W\) is an additive
 \((16-m,2^{22-2m},{\geq}5)_4\) code. Its orthogonal complement
 \(C^\perp\) inside \(W\) has dimension \(2(16-m)-(22-2m)=10\) for every
-\(m\in\{6,7,8,9\}\). Fix a basis \(v_1,\ldots,v_{10}\) of \(C^\perp\).
+\(m\in\{6,7,8\}\). Fix a basis \(v_1,\ldots,v_{10}\) of \(C^\perp\).
 For \(w\in W\), define its \emph{syndrome}
 \[
  \sigma(w)=(\langle v_1,w\rangle,\ldots,\langle v_{10},w\rangle)\in\F^{10},
@@ -600,8 +619,8 @@ replacing \(C\) by an equivalent code. It therefore suffices to test one
 representative from each equivalence class.
 
 Grassl, Krotov, Sok and Sol\'e \cite[Table~1]{dodeca} determined the
-number of equivalence classes in all four parameter families
-(Table~\ref{tab:classes}), totaling \(3{,}957\) classes. Because they
+number of equivalence classes in all three parameter families
+(Table~\ref{tab:classes}), totaling \(3{,}914\) classes. Because they
 publish counts rather than explicit code representatives, we rebuilt the
 full list of representatives using a \emph{lengthening census} and
 checked completeness with an orbit--stabilizer identity.
@@ -616,8 +635,7 @@ length \(\ell=16-m\).}\label{tab:classes}
 \(m\)&Length \(\ell\)&Binary dimension&Classes&Labeled mass\\\midrule
 6&10&10&37&2,333,060,795,842,560\\
 7&9&8&2,298&7,958,195,288,064,000\\
-8&8&6&1,579&98,005,190,492,160\\
-9&7&4&43&21,776,221,440\\\bottomrule
+8&8&6&1,579&98,005,190,492,160\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -632,7 +650,7 @@ missed. Appendix~\ref{app:census} gives the lengthening bijection, the
 mass identity~\eqref{eq:mass}, its completeness proof, and the
 graph-encoding lemma (Lemma~\ref{lem:graph}).
 
-Run up to \((10,2^{10})\), the census reproduces all four class counts
+Run up to \((10,2^{10})\), the census reproduces all three class counts
 in Table~\ref{tab:classes}. Run up to \((10,2^{11})\), it verifies that
 the \((10,2^{11})\), \((9,2^9)\) and \((8,2^7)\) parameter families
 needed in Lemma~\ref{lem:rankone} are empty. The representatives stored
@@ -641,14 +659,13 @@ census. Class numbers refer to the order of the representatives in that
 file, counted from zero.
 
 %=====================================================================
-\section{The extension map}\label{sec:map}
+\section{The extension map and the labels}\label{sec:map}
 
 Section~\ref{sec:shorten} described the centralizer words that act only
 outside \(T\). The remaining centralizer words induce a linear map \(M\)
 from operators on \(T\) to the \(1024\) cosets of \(C\), subject to a
-weight inequality. This turns the existence of a
-\(\qc{16,5,{\geq}5}\) code into a finite search for each of the
-\(3{,}957\) codes \(C\).
+weight inequality. We only need the values of \(M\) on the \(m\)
+single-qubit operators \(Z_i\).
 
 Any centralizer word \(v+w\in S^\perp\) (with \(v\in V_T\) and
 \(w\in W\)) must commute with \(p\in S\), so its restriction \(v\) lies
@@ -702,171 +719,201 @@ with \(\delta\leq2\). In particular it is nonzero, so \(Z_0\) and
 impose no restriction, because \(\delta\geq0\) always.
 \end{example}
 
-Thus condition~\eqref{eq:adm} depends on \(C\) solely through the
+Thus condition~\eqref{eq:adm} depends on \(C\) only through the
 \(1024\)-entry table \(\delta\), and only elements with
-\(\cost(e)\leq4\) matter: for each such \(e\), \(Me\) must avoid all
-syndromes \(u\) with \(\delta(u)<5-\cost(e)\). A converse also holds.
-Let \(J\) be the symplectic form on \(E\) and \(\Gamma\) the matrix
-of symplectic inner products of \(v_1,\ldots,v_{10}\). Together with
-the commutation condition \(MJM^\tr=\Gamma\), the
-inequalities~\eqref{eq:adm} characterize all codes with the given \(T\),
-\(p\) and \(C\); this is proved in the companion paper \cite{li17}. We
-need only the necessary direction and never impose \(MJM^\tr=\Gamma\):
-ruling out every linear map satisfying~\eqref{eq:adm} already rules out
-the code.
+\(\cost(e)\leq4\) matter.
 
-\subsection{A basis of \texorpdfstring{\(E\)}{E} and symmetry}
+\subsection{The labels}
 
-To search for \(M\), we choose explicit coordinates on \(E\). Write
-\(Z_i\) and \(X_i\) for the single-qubit Pauli operators on qubit
-\(i\in T\), and designate the last qubit of \(T\) as the anchor
-\(a=m-1\). The classes of
+For \(i\in T\), write \(Z_i\) for the operator \(Z\) on qubit \(i\). It
+commutes with \(p=Z^m\), so its class lies in \(E\). Its image
 \[
- Z_0,\ldots,Z_{m-2},\qquad X_0X_a,\ldots,X_{m-2}X_a
+ \xi_i=M(Z_i)\in\F^{10}
 \]
-form a basis of \(E\), and \(Z_a=Z_0+\cdots+Z_{m-2}\) modulo \(p\).
-Indeed, all \(2m-2=\dim E\) operators commute with \(p=Z^m\). To check
-independence, suppose a sum of these operators lies in
-\(\langle p\rangle\) and uses \(X_iX_a\) exactly for \(i\in J\). Its
-\(X\)-part is \(X\) on each qubit of \(J\), so \(J=\emptyset\). The
-remaining sum of \(Z_i\) with \(i\leq m-2\) acts as \(I\) on qubit
-\(a\), so it can only be \(I^m\), and the sum is empty. Hence \(M\) is
-completely specified by the \(2m-2\) syndromes
-\[
- \xi_i=M(Z_i)\ (0\leq i\leq m-1),\qquad \eta_i=M(X_iX_a)\ (0\leq i\leq m-2),
-\]
-with \(\xi_a=\xi_0+\cdots+\xi_{m-2}\).
+is the \emph{label} of qubit \(i\). For a subset \(A\subseteq T\), write
+\(Z_A=\prod_{i\in A}Z_i\) and \(\xi_A=\sum_{i\in A}\xi_i\).
 
-Permuting the qubits of \(T\), or swapping \(X\leftrightarrow Y\) on any
-qubit of \(T\), leaves \(p=Z^m\) fixed and preserves every operator's
-weight, so it carries any map satisfying~\eqref{eq:adm} to another one.
-Fixing any total order on \(\F^{10}\), we may therefore restrict attention
-to normalized maps with \(\xi_0<\xi_1<\cdots<\xi_{m-1}\) and
-\(\eta_i<\eta_i+\xi_i\) for \(0\leq i\leq m-2\). The formal statement
-and proof (Lemma~\ref{lem:symmetry}) are in Appendix~\ref{app:symmetry}.
+\begin{lemma}[Label conditions]\label{lem:labels}
+The labels satisfy \(\xi_T=0\) and
+\begin{equation}\label{eq:labels}
+ \delta(\xi_A)\geq5-\min\{|A|,\,m-|A|\}
+ \qquad\text{for every nonempty proper subset }A\subset T.
+\end{equation}
+In particular, the \(m\) labels are distinct.
+\end{lemma}
+\begin{proof}
+The operator \(Z_T\) equals \(p\), which is zero in \(E\), so
+\(\xi_T=M(Z_T)=0\). If \(A\) is nonempty and proper, then \(Z_A\) has
+weight \(|A|\) and \(Z_A+p=Z_{T\setminus A}\) has weight \(m-|A|\), so
+\(\cost(Z_A)=\min\{|A|,m-|A|\}\geq1\). By linearity
+\(M(Z_A)=\xi_A\), and \eqref{eq:adm} gives \eqref{eq:labels}. For
+\(A=\{i,j\}\) it gives \(\delta(\xi_i+\xi_j)\geq3\), so
+\(\xi_i\neq\xi_j\).
+\end{proof}
+
+Since \(m\leq8\), the minimum in \eqref{eq:labels} is at most four, so
+every subset gives a real condition. A single label needs
+\(\delta\geq4\), the sum of two labels needs \(\delta\geq3\), the sum of
+three needs \(\delta\geq2\), and for \(m=8\) no four labels may sum to
+zero. Conditions for larger subsets repeat these, because
+\(\xi_A=\xi_{T\setminus A}\).
 
 %=====================================================================
-\section{The extension search}\label{sec:search}
+\section{Ruling out the labels}\label{sec:labels}
 
-Call a linear map \(M:E\to\F^{10}\) \emph{admissible} for \(C\) if it
-satisfies~\eqref{eq:adm}.
+A \emph{label set} for \(C\) is a set of \(m\) elements of \(\F^{10}\)
+that sum to zero and satisfy~\eqref{eq:labels}. By
+Lemma~\ref{lem:labels}, a \(\qc{16,5,{\geq}5}\) code whose shortened
+code is \(C\) gives a label set for \(C\). This section shows that no
+label set can come from a code.
 
-\begin{proposition}\label{prop:search}
-None of the \(3{,}957\) classes in Table~\ref{tab:classes} has an
-admissible map.
+\begin{proposition}\label{prop:labels}
+The \(3{,}914\) classes of Table~\ref{tab:classes} have exactly ten
+label sets in total: none for \(m=6\), one for \(m=7\) (class \(979\)),
+and nine for \(m=8\) (two in class \(1363\) and one in each of the
+classes \(23\), \(46\), \(78\), \(219\), \(1093\), \(1374\) and
+\(1380\)).
 \end{proposition}
 
-Although this is a finite search, brute-force enumeration is impossible:
-there are \(2^{10(2m-2)}\) linear maps, already \(2^{100}\) when
-\(m=6\). Below we explain how the problem data are built for each class,
-how two separately written search algorithms exhaust the space, and how
-the programs were tested on a code that does exist.
+The search behind Proposition~\ref{prop:labels} is short because the
+conditions are strong. For each class, a breadth-first search over
+single-qubit steps computes \(\delta\) for all \(1024\) syndromes: a
+syndrome reached in \(h\) steps is the syndrome of an operator of weight
+at most \(h\), and conversely. The candidate labels are the syndromes
+with \(\delta\geq4\). The program chooses labels in increasing order,
+keeping a new label only if it passes the pair and triple conditions
+(and, for \(m=8\), the four-label condition) with the labels already
+chosen. The last label is not chosen but computed, since all \(m\)
+labels sum to zero. Each complete set is then tested against every
+condition in~\eqref{eq:labels}. Every label set appears in exactly one
+increasing order, and a branch is cut only when a necessary condition
+fails, so no label set is missed. The search takes about two minutes
+for all classes and uses only the Python standard library.
 
-\subsection{The data for one class}
+\subsection{Two stabilizers that would anticommute}
 
-Given the generators of a class representative \(C\), Gaussian
-elimination produces a basis \(v_1,\ldots,v_{10}\) of \(C^\perp\) and
-hence the syndrome map \(\sigma:W\to\F^{10}\) of
-Section~\ref{sec:shorten}, whose kernel is \(C\). To build the table
-\(\delta\), the program lists all \(4^{16-m}\) Pauli operators
-\(w\in W\) and records, for each syndrome, the smallest weight of an
-operator having that syndrome. It also verifies that every generator of
-\(C\) has syndrome \(0\) and that every nonzero operator with syndrome
-\(0\) has weight at least five.
+The next lemma rules out each of the ten label sets. For each label
+\(\xi_i\), choose any operator \(y_i\in W\) with syndrome \(\xi_i\).
 
-On the local side, \(\cost(e)\) is computed directly from the definition
-for all \(2^{2m-2}\) elements \(e\in E\). Only nonzero elements with
-\(\cost(e)\leq4\) constrain \(M\). There are \(751\), \(1{,}967\),
-\(3{,}711\) and \(6{,}447\) such elements for \(m=6,7,8,9\)
-respectively, out of \(2^{2m-2}-1\).
+\begin{lemma}\label{lem:pair}
+Let \(\xi_1,\ldots,\xi_m\) be the labels of a \(\qc{16,5,{\geq}5}\) code.
+There are no operators \(r,r'\in W\) with the following three
+properties:
+\begin{enumerate}[label=(\roman*)]
+\item \(r\) and \(r'\) commute with every word of \(C\);
+\item \(r\) and \(r'\) commute with every \(y_i\);
+\item \(r\) and \(r'\) anticommute.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, every operator in \(W\) that commutes with \(C\) is the
+restriction to \(W\) of a stabilizer word. Indeed, an operator
+\(w\in W\) commutes with every \(s\in S\) exactly when it commutes with
+the restriction \(\pi_W(s)\), so the operators in \(W\) that commute
+with \(\pi_W(S)\) are those of \(S^\perp\cap W=C\). Taking orthogonal
+complements inside \(W\) gives \(\pi_W(S)=C^\perp\). So by~(i) there
+are stabilizer words \(s=t+r\) and \(s'=t'+r'\) with \(t,t'\in V_T\).
 
-\subsection{Two search methods}
+Next, \(Z_i+y_i\) is a centralizer word for each \(i\in T\), because
+\(y_i\) lies in the coset \(M(Z_i)\) of Lemma~\ref{lem:map}. It
+commutes with \(s\), so
+\(0=\langle Z_i+y_i,s\rangle=\langle Z_i,t\rangle+\langle y_i,r\rangle
+=\langle Z_i,t\rangle\) by~(ii). Thus \(t\) commutes with \(Z\) on every
+qubit of \(T\), and its letters there are all \(I\) or \(Z\). The same
+holds for \(t'\). Operators built from \(I\) and \(Z\) commute, so
+\(\langle s,s'\rangle=\langle t,t'\rangle+\langle r,r'\rangle=0+1=1\) by~(iii).
+But \(s\) and \(s'\) are stabilizer words, and stabilizer words commute.
+\end{proof}
 
-To guard against programming bugs, every class is searched by two
-separately written methods.
+Property~(ii) does not depend on the choice of the \(y_i\), because any
+two choices differ by a word of \(C\), and \(r\) and \(r'\) commute
+with \(C\) by~(i).
 
-\emph{Method 1: depth-first search.} The solver assigns the \(2m-2\)
-basis images of \(M\) one at a time. Each assignment determines the
-images of all newly spanned elements of \(E\), tests~\eqref{eq:adm} on
-each of them, and backtracks on any violation. The \emph{plain} version
-uses a fixed variable order. The \emph{forward-checking} version tracks
-the syndromes still allowed for each unassigned basis vector, removing a
-value only when an element would violate~\eqref{eq:adm}. It then
-branches next on the variable with the fewest allowed values. When
-Lemma~\ref{lem:symmetry} is used, the \(\xi_i\) are assigned first in
-order. Either way the search is complete: every allowed value is tried
-and a branch is pruned only upon violating a necessary inequality.
+\begin{proposition}\label{prop:pairs}
+For each of the ten label sets of Proposition~\ref{prop:labels}, there
+are operators \(r,r'\in W\) with properties~(i)--(iii) of
+Lemma~\ref{lem:pair}. They are listed in Table~\ref{tab:pairs} of
+Appendix~\ref{app:pairs}.
+\end{proposition}
 
-\emph{Method 2: Boolean satisfiability (SAT) encoding.} A separate
-program encodes the \(10(2m-2)\) entries of \(M\) as Boolean variables.
-For each \(e\in E\) with \(\cost(e)\leq4\), binary-sum constraints
-compute the \(10\) bits of \(Me\), and a Boolean clause excludes each
-forbidden syndrome \(u\) with \(\delta(u)<5-\cost(e)\). The encoder
-computes its own basis of \(E\) and its own basis of \(C^\perp\). The
-resulting formula is satisfiable if and only if an admissible map
-exists, and is solved with CaDiCaL \cite{cadical} through PySAT
-\cite{pysat}.
+The checker finds each pair as follows. The operators satisfying (i)
+and (ii) form the subspace
+\(U=\{r\in C^\perp:\langle r,y_i\rangle=0\text{ for all }i\}\). Because
+the \(y_i\) sum to a word of \(C\), at most \(m-1\) of these conditions
+are independent, so \(\dim U\geq 11-m\geq3\). The checker computes a
+basis of \(U\), finds two basis operators that anticommute, and then
+checks (i)--(iii) directly on their Pauli strings.
 
-\subsection{Results and positive control}
+\begin{example}[Class \(979\), \(m=7\)]
+Here \(W\) has nine qubits and \(\dim U=4\). The operators
+\(r=\mathtt{XIIXXYZYI}\) and \(r'=\mathtt{ZYZXYYZXY}\) satisfy (i) and
+(ii). They anticommute on exactly three of the nine qubits (the first,
+fifth and eighth), so they anticommute. By Lemma~\ref{lem:pair}, they
+would extend to two stabilizer words that anticommute.
+\end{example}
 
-Every one of the \(3{,}957\) classes was tested by two methods. For
-\(m=6,7,8\), we ran depth-first search and the SAT encoding. For
-\(m=9\), we ran two separately written depth-first searches (plain and
-forward-checking, using separately computed syndromes). In every run, no
-class has an admissible map. Appendix~\ref{app:search} gives the full
-run-by-run table of methods, symmetry usage, node counts, and log file
-names.
+\subsection{A positive control}
 
-Because a broken search program might simply fail to find anything, we
-also ran a positive control. We constructed a known pure \(\qc{16,4,5}\)
-code, verified its distance by enumerating its entire centralizer, and
-fed its shortened data to every search program (here \(m=6\) and \(W/C\)
-has dimension \(11\)). Every program, both with and without the symmetry
-conditions of Lemma~\ref{lem:symmetry}, reports that an admissible map
-exists, and the replay script aborts with an error if any control fails.
+To test the program on a case where the answer is known, we ran it on a
+pure \(\qc{16,4,5}\) code. Its minimum stabilizer weight is six, and
+\(W/C\) has dimension \(11\); otherwise every step is the same. The
+search finds \(101{,}127\) label sets for its shortened code, among them
+the code's real labels. For the real labels, every two operators in
+\(U\) commute, as Lemma~\ref{lem:pair} requires of a code that exists.
+So the label conditions alone leave many candidates, and the
+anticommuting pairs do the decisive work for the ten label sets of
+Proposition~\ref{prop:labels}.
 
 %=====================================================================
 \section{Proof of Theorem~\ref{thm:main} and the computations}\label{sec:proof}
 
-We now assemble the results of Sections~\ref{sec:purity}--\ref{sec:search}
-to prove Theorem~\ref{thm:main}, and summarize how to reproduce all
-three finite computations.
+We now assemble the results of Sections~\ref{sec:purity}--\ref{sec:labels}
+to prove Theorem~\ref{thm:main}, and summarize how to reproduce the
+computations.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Suppose \(S\) is a \(\qc{16,5,d}\) code with \(d\geq5\). By
-Corollary~\ref{cor:pure}, it is pure to distance five and its minimum
-stabilizer weight is \(m\in\{6,7,8,9\}\). Choose \(p\) and \(T\) as in
-Section~\ref{sec:shorten}. By Lemma~\ref{lem:rankone}, the shortened
-code \(C\) is an additive \((16-m,2^{22-2m},{\geq}5)_4\) code, so it is
-equivalent to one of the classes in Table~\ref{tab:classes}; we may take
-\(C\) to be that representative. Lemma~\ref{lem:map} then gives an
-admissible map for \(C\), contradicting Proposition~\ref{prop:search}.
-Hence no such code exists. Since a \(\qc{16,5,4}\) code exists
-\cite{grassl}, \(d_{\max}(16,5)=4\).
+Corollary~\ref{cor:pure} and Lemma~\ref{lem:heavy}, it is pure to
+distance five and its minimum stabilizer weight is \(m\in\{6,7,8\}\).
+Choose \(p\) and \(T\) as in Section~\ref{sec:shorten}. By
+Lemma~\ref{lem:rankone}, the shortened code \(C\) is an additive
+\((16-m,2^{22-2m},{\geq}5)_4\) code, so it is equivalent to one of the
+classes in Table~\ref{tab:classes}; we may take \(C\) to be that
+representative. By Lemma~\ref{lem:labels}, the labels of the qubits of
+\(T\) form a label set for \(C\), so by Proposition~\ref{prop:labels} it
+is one of the ten. Proposition~\ref{prop:pairs} then gives operators
+\(r,r'\) that Lemma~\ref{lem:pair} rules out. Hence no such code
+exists. Since a \(\qc{16,5,4}\) code exists \cite{grassl},
+\(d_{\max}(16,5)=4\).
 \end{proof}
 
 The proof relies on three finite computations:
 \begin{enumerate}[label=(\arabic*)]
-\item the six infeasibility certificates of Table~\ref{tab:certs}
+\item the five infeasibility certificates of Table~\ref{tab:certs}
  together with the parity identity of Lemma~\ref{lem:parity};
 \item the lengthening census behind Table~\ref{tab:classes}; and
-\item the extension search of Proposition~\ref{prop:search}.
+\item the label search of Proposition~\ref{prop:labels} with the pairs
+ of Proposition~\ref{prop:pairs}.
 \end{enumerate}
 The certificate checker rebuilds every constraint row and checks every
-coefficient in exact integer arithmetic, using only the Python standard
-library. The census program regenerates the classifications, verifies
-\eqref{eq:mass} at every step, and compares canonical forms with the
-representatives in \pathcode{cells.json}. The command
-{\small\texttt{replay.sh -{}-all}} reruns all three computations,
-including both methods for every class. It stops with an error if any
-class is not excluded, and any search stopped by a node limit counts as
-not excluded. A full replay takes about 45 core-hours. Run without
-options, the script checks the certificates, the parity identity, the
-positive controls, and the complete searches for \(m=6,7\) (the
-forward-checking search and the SAT encoding with
-Lemma~\ref{lem:symmetry}) in about 25 minutes on an Apple M3 laptop. The
-computation was also rerun by an outside reader using a separately
-written program, with matching results.
+coefficient in exact integer arithmetic. The census program regenerates
+the classifications, verifies \eqref{eq:mass} at every step, and
+compares canonical forms with the representatives in
+\pathcode{cells.json}. The label checker computes \(\delta\) for every
+class, lists all label sets, finds and checks a pair for each, and runs
+the positive control. The certificate and label checkers use only the
+Python standard library. The command {\small\texttt{replay.sh}} runs (1)
+and (3) in about three minutes on an Apple M3 laptop, and
+{\small\texttt{replay.sh -{}-census}} adds (2).
+
+\emph{A second check.} The map \(M\) can also be searched for directly.
+A depth-first search and a SAT encoding \cite{cadical,pysat}, run on every
+class of Table~\ref{tab:classes} and on the \(43\) classes that arise
+for \(m=9\), look for a linear map satisfying \eqref{eq:adm} on all of
+\(E\) and find none. An outside reader reran this
+search with a separately written program and obtained the same result.
+It takes about \(45\) core-hours and is not needed for the proof; its
+programs and logs are in \pathcode{verification/release16/search/}.
 
 %=====================================================================
 \section{A \texorpdfstring{\(\qc{17,5,5}\)}{[[17,5,5]]} code}\label{sec:code}
@@ -1047,8 +1094,11 @@ Zenodo at
 \href{https://doi.org/10.5281/zenodo.23874369}{doi:10.5281/zenodo.23874369}.
 The representatives used here are in \pathcode{cells.json} (SHA-256
 \texttt{181b2754\ldots d4d114755}).
-The search programs, their logs and the replay script
-\pathcode{replay.sh} are in \pathcode{verification/release16/}.
+The certificate checker, the label checker, the census programs and the
+replay script \pathcode{replay.sh} are in
+\pathcode{verification/release16/}; the label checker is
+\pathcode{labels/check\_labels.py}, and the programs and logs of the
+second check are in \pathcode{search/}.
 The generators of Table~\ref{tab:gens} and a checker for
 Theorem~\ref{thm:code}, which runs in about a second using only the
 Python standard library, are in \pathcode{codes/17-5-5/verification/}.
@@ -1066,7 +1116,7 @@ paper.
 
 This appendix supplies the explicit Krawtchouk and shadow formulas used
 in Section~\ref{sec:purity}, the complete integer multiplier lists for
-all six certificates of Proposition~\ref{prop:certs}, and the proof of
+all five certificates of Proposition~\ref{prop:certs}, and the proof of
 Lemma~\ref{lem:parity}.
 
 \subsection{Split MacWilliams and shadow identities}
@@ -1091,7 +1141,7 @@ coset of \(S^\perp\). The same computation with
 \(\Sigma_{a,b}/2^{11}\) counts the shadow words of split weight
 \((a,b)\) \cite{rains}, so it cannot be negative.
 
-\subsection{The six certificate multiplier lists}
+\subsection{The five certificate multiplier lists}
 
 In the list below, each entry is the multiplier of one named row from
 Section~\ref{sec:purity}. Rows without an entry have multiplier zero,
@@ -1106,7 +1156,6 @@ system.
 \item[(a), \(S\ni Z^3\)] \mbox{\(\nu(U)=-48{,}179{,}200\)}, \mbox{\(\nu(N)=20{,}760\)}, \mbox{\(\nu(L_{0,1})=3{,}894\)}, \mbox{\(\nu(L_{0,2})=2{,}480\)}, \mbox{\(\nu(L_{0,3})=597\)}, \mbox{\(\nu(L_{0,4})=182\)}, \mbox{\(\nu(L_{1,0})=8{,}232\)}, \mbox{\(\nu(L_{1,1})=1{,}918\)}, \mbox{\(\nu(L_{1,2})=365\)}, \mbox{\(\nu(L_{1,3})=209\)}, \mbox{\(\nu(L_{2,2})=137\)}, \mbox{\(\nu(L_{3,0})=290\)}, \mbox{\(\nu(L_{3,1})=352\)}, \mbox{\(\lambda(\Sigma_{2,1})=340\)}, \mbox{\(\lambda(\Sigma_{3,0})=200\)}.
 \item[(b), \(S\ni Z^4\), \(A_4\geq2\)] \mbox{\(\nu(U)=-185{,}212{,}928\)}, \mbox{\(\nu(N)=98{,}136\)}, \mbox{\(\nu(L_{0,1})=24{,}073\)}, \mbox{\(\nu(L_{0,2})=16{,}539\)}, \mbox{\(\nu(L_{0,3})=3{,}587\)}, \mbox{\(\nu(L_{0,4})=1{,}493\)}, \mbox{\(\nu(L_{1,0})=7{,}063\)}, \mbox{\(\nu(L_{1,1})=5{,}669\)}, \mbox{\(\nu(L_{1,2})=967\)}, \mbox{\(\nu(L_{1,3})=500\)}, \mbox{\(\nu(L_{2,0})=1{,}403\)}, \mbox{\(\nu(L_{2,1})=353\)}, \mbox{\(\nu(L_{2,2})=37\)}, \mbox{\(\nu(L_{3,0})=673\)}, \mbox{\(\nu(L_{3,1})=158\)}, \mbox{\(\nu(L_{4,0})=313\)}, \mbox{\(\lambda(A_{4}^{\geq2})=11{,}532{,}288\)}, \mbox{\(\lambda(\Sigma_{0,1})=2{,}216\)}, \mbox{\(\lambda(\Sigma_{1,0})=4{,}162\)}, \mbox{\(\lambda(\Sigma_{1,2})=208\)}, \mbox{\(\lambda(\Sigma_{1,3})=68\)}, \mbox{\(\lambda(\Sigma_{2,0})=740\)}, \mbox{\(\lambda(\Sigma_{2,1})=1{,}182\)}, \mbox{\(\lambda(\Sigma_{2,2})=146\)}, \mbox{\(\lambda(\Sigma_{3,0})=1{,}906\)}, \mbox{\(\lambda(\Sigma_{4,2})=144\)}.
 \item[(c), \(S\ni Z^5\), \(A_1=\cdots=A_4=0\)] \mbox{\(\nu(U)=-163{,}840\)}, \mbox{\(\nu(N)=76\)}, \mbox{\(\nu(L_{0,1})=3\)}, \mbox{\(\nu(L_{0,2})=11\)}, \mbox{\(\nu(L_{0,3})=1\)}, \mbox{\(\nu(L_{0,4})=1\)}, \mbox{\(\nu(L_{1,0})=3\)}, \mbox{\(\nu(L_{1,1})=11\)}, \mbox{\(\nu(L_{1,2})=1\)}, \mbox{\(\nu(L_{1,3})=1\)}, \mbox{\(\nu(L_{2,0})=11\)}, \mbox{\(\nu(L_{2,1})=1\)}, \mbox{\(\nu(L_{2,2})=1\)}, \mbox{\(\nu(L_{3,0})=1\)}, \mbox{\(\nu(L_{3,1})=1\)}, \mbox{\(\nu(L_{4,0})=1\)}, \mbox{\(\nu(A_{1})=-137{,}216\)}, \mbox{\(\nu(A_{2})=-38{,}912\)}, \mbox{\(\nu(A_{3})=-59{,}392\)}, \mbox{\(\nu(A_{4})=-18{,}432\)}, \mbox{\(\lambda(\Sigma_{1,0})=22\)}, \mbox{\(\lambda(\Sigma_{1,2})=2\)}, \mbox{\(\lambda(\Sigma_{2,1})=2\)}, \mbox{\(\lambda(\Sigma_{3,0})=2\)}.
-\item[(d), \(A_1=\cdots=A_9=0\)] \mbox{\(\nu(U)=798{,}720\)}, \mbox{\(\nu(N)=-420\)}, \mbox{\(\nu(L_{1})=-240\)}, \mbox{\(\nu(L_{2})=-67\)}, \mbox{\(\nu(L_{3})=-18\)}, \mbox{\(\nu(L_{4})=-3\)}, \mbox{\(\nu(A_{1})=78{,}720\)}, \mbox{\(\nu(A_{2})=257{,}024\)}, \mbox{\(\nu(A_{3})=225{,}216\)}, \mbox{\(\nu(A_{4})=159{,}744\)}, \mbox{\(\nu(A_{5})=98{,}560\)}, \mbox{\(\nu(A_{6})=53{,}760\)}, \mbox{\(\nu(A_{7})=25{,}920\)}, \mbox{\(\nu(A_{8})=10{,}240\)}, \mbox{\(\nu(A_{9})=2{,}688\)}.
 \end{description}\par}
 
 \subsection{Proof of Lemma~\ref{lem:parity}}
@@ -1234,79 +1283,33 @@ checks \eqref{eq:mass} in every family. By induction on the length,
 every list is complete.
 
 %=====================================================================
-\section{Symmetry normalization}\label{app:symmetry}
+\section{The anticommuting pairs}\label{app:pairs}
 
-This appendix proves the symmetry-normalization lemma used by the
-\(m=9\) searches and the \(m=7,8\) SAT runs in Section~\ref{sec:search}.
+Table~\ref{tab:pairs} lists, for each label set of
+Proposition~\ref{prop:labels}, the two operators \(r,r'\in W\) of
+Proposition~\ref{prop:pairs}. Qubits of \(W\) are in the order of the
+class representative in \pathcode{cells.json}. Class \(1363\) has two
+label sets, so it appears twice. The label checker prints the same table
+and checks properties (i)--(iii) of Lemma~\ref{lem:pair} for every row.
 
-\begin{lemma}[Symmetry normalization]\label{lem:symmetry}
-Fix any total order on \(\F^{10}\). If a linear map satisfying
-\eqref{eq:adm} exists, then one exists with
-\[
- \xi_0<\xi_1<\cdots<\xi_{m-1},\qquad
- \eta_i<\eta_i+\xi_i\quad(0\leq i\leq m-2).
-\]
-\end{lemma}
-\begin{proof}
-Let \(M\) satisfy \eqref{eq:adm}. Each \(Z_i\) has cost \(1\) and each
-\(Z_i+Z_j\) with \(i\neq j\) has cost \(2\), so \(\delta(\xi_i)\geq4\)
-and \(\delta(\xi_i+\xi_j)\geq3\). Since \(\delta(0)=0\), the \(\xi_i\)
-are nonzero and distinct.
-
-Let \(g\) be the map induced on \(E\) by a permutation of the qubits in
-\(T\), or by the exchange \(X\leftrightarrow Y\) on one qubit of \(T\).
-Both fix \(p=Z^m\), so \(g\) is a linear bijection of \(E\), and both
-preserve the weight of every operator, so \(\cost(ge)=\cost(e)\). Hence
-\(\cost(e)+\delta(Mge)=\cost(ge)+\delta(M(ge))\geq5\) for every nonzero
-\(e\), and \(M\circ g\) satisfies \eqref{eq:adm} as well.
-
-A permutation \(\pi\) of \(T\) sends \(Z_i\) to \(Z_{\pi(i)}\), so
-\(M\circ\pi\) has \(\xi'_i=\xi_{\pi(i)}\) for all \(0\leq i\leq m-1\);
-choosing \(\pi\) to sort the \(\xi_i\) gives the first condition. Next,
-let \(g_i\) be the exchange on qubit \(i\leq m-2\). It fixes every
-\(Z_j\) and every \(X_jX_a\) with \(j\neq i\), and sends \(X_iX_a\) to
-\(Y_iX_a=X_iX_a+Z_i\). Thus \(M\circ g_i\) has \(\eta'_i=\eta_i+\xi_i\)
-and agrees with \(M\) on the other basis vectors. Since \(\xi_i\neq0\),
-the values \(\eta_i\) and \(\eta_i+\xi_i\) differ. Composing with
-\(g_i\) for each \(i\) with \(\eta_i>\eta_i+\xi_i\) therefore gives the
-second condition without changing the \(\xi_j\).
-\end{proof}
-
-%=====================================================================
-\section{Run-by-run search details}\label{app:search}
-
-This appendix records the exact search methods, symmetry settings, node
-counts, and log files for the computations of Section~\ref{sec:search}.
-
-Every class was tested by two methods, as follows.
-\begin{center}\small
-\begin{tabular}{@{}cccl@{}}\toprule
-\(m\)&Classes&First method&Second method\\\midrule
-6&37&Depth-first search&SAT encoding\\
-7&2,298&Depth-first search with forward checking&SAT encoding with Lemma~\ref{lem:symmetry}\\
-8&1,579&Depth-first search with forward checking&SAT encoding with Lemma~\ref{lem:symmetry}\\
-9&43&Depth-first search with Lemma~\ref{lem:symmetry}&Second depth-first search with Lemma~\ref{lem:symmetry}\\\bottomrule
+\begin{table}[ht]
+\centering\small
+\caption{An anticommuting pair for each label set.}\label{tab:pairs}
+\begin{tabular}{@{}cccc@{}}\toprule
+\(m\)&Class&\(r\)&\(r'\)\\\midrule
+7&979&\texttt{XIIXXYZYI}&\texttt{ZYZXYYZXY}\\
+8&23&\texttt{YIXXZIYX}&\texttt{IZZZYZZZ}\\
+8&46&\texttt{IZXIYZIY}&\texttt{ZIZZZZYZ}\\
+8&78&\texttt{XZZYYIIY}&\texttt{IZXZXIZY}\\
+8&219&\texttt{XIZXZZIZ}&\texttt{ZXYIIIXX}\\
+8&1093&\texttt{YZXYYYZZ}&\texttt{ZYXXIXZX}\\
+8&1363&\texttt{XZIXYYXZ}&\texttt{ZXIZXIZZ}\\
+8&1363&\texttt{XZXZIZZY}&\texttt{ZZZIYIZZ}\\
+8&1374&\texttt{ZXZYZIYX}&\texttt{ZZXXIZXZ}\\
+8&1380&\texttt{XZYIXIZY}&\texttt{ZIZXXIYI}\\
+\bottomrule
 \end{tabular}
-\end{center}
-The depth-first searches for \(m\leq8\) use no symmetry reduction. For
-\(m=7\), the plain depth-first search and the SAT encoding without
-Lemma~\ref{lem:symmetry} were also run on every class. The two \(m=9\)
-searches are separate programs. The first is the plain search with
-Lemma~\ref{lem:symmetry}; the second is the forward-checking search with
-Lemma~\ref{lem:symmetry}, run on syndromes computed by the separate
-elimination of the SAT encoding. Both take the list of elements of \(E\)
-with \(\cost(e)\leq4\) from the same routine. In all runs, the order in
-Lemma~\ref{lem:symmetry} is the order of the integers whose binary
-digits are the syndrome bits. The symmetry conditions only remove maps
-that have an equivalent admissible map satisfying them, so they cannot
-hide an admissible map.
-
-In every run, no class has an admissible map. The forward-checking
-search visits \(5.0\cdot10^5\) nodes in total for \(m=7\) and
-\(4.5\cdot10^9\) for \(m=8\); the two \(m=9\) searches visit
-\(1.2\cdot10^{10}\) and \(7.5\cdot10^9\) nodes. The search logs in
-\pathcode{verification/release16/search/logs/} record the result and
-node count for every class.
+\end{table}
 
 %=====================================================================
 \begin{thebibliography}{99}
@@ -1332,6 +1335,12 @@ J. Bierbrauer, R. Fears, S. Marcugini, and F. Pambianco,
 The nonexistence of a \(\qc{13,5,4}\)-quantum stabilizer code,
 \emph{IEEE Trans. Inf. Theory} \textbf{57} (2011), 4788--4793.
 \href{https://doi.org/10.1109/TIT.2011.2146430}{doi:10.1109/TIT.2011.2146430}.
+
+\bibitem{bierbrauer15}
+J. Bierbrauer, D. Bartoli, G. Faina, S. Marcugini, and F. Pambianco,
+The nonexistence of an additive quaternary \([15,5,9]\)-code,
+\emph{Finite Fields Appl.} \textbf{36} (2015), 29--40.
+\href{https://doi.org/10.1016/j.ffa.2015.06.005}{doi:10.1016/j.ffa.2015.06.005}.
 
 \bibitem{cadical}
 A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks, and F. Pollitt,
