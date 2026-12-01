@@ -847,8 +847,9 @@ checks (i)--(iii) directly on their Pauli strings.
 \begin{example}[Class \(979\), \(m=7\)]
 Here \(W\) has nine qubits and \(\dim U=4\). The operators
 \(r=\mathtt{XIIXXYZYI}\) and \(r'=\mathtt{ZYZXYYZXY}\) satisfy (i) and
-(ii). They anticommute on exactly three of the nine qubits (the first,
-fifth and eighth), so they anticommute. By Lemma~\ref{lem:pair}, they
+(ii). Their letters anticommute on exactly three of the nine qubits
+(the first, fifth and eighth). Three is odd, so \(r\) and \(r'\)
+anticommute. By Lemma~\ref{lem:pair}, they
 would extend to two stabilizer words that anticommute.
 \end{example}
 
@@ -860,9 +861,6 @@ pure \(\qc{16,4,5}\) code. Its minimum stabilizer weight is six, and
 search finds \(101{,}127\) label sets for its shortened code, among them
 the code's real labels. For the real labels, every two operators in
 \(U\) commute, as Lemma~\ref{lem:pair} requires of a code that exists.
-So the label conditions alone leave many candidates, and the
-anticommuting pairs do the decisive work for the ten label sets of
-Proposition~\ref{prop:labels}.
 
 %=====================================================================
 \section{Proof of Theorem~\ref{thm:main} and the computations}\label{sec:proof}
@@ -907,10 +905,10 @@ and (3) in about three minutes on an Apple M3 laptop, and
 {\small\texttt{replay.sh -{}-census}} adds (2).
 
 \emph{A second check.} The map \(M\) can also be searched for directly.
-A depth-first search and a SAT encoding \cite{cadical,pysat}, run on every
+A depth-first search and a SAT encoding \cite{cadical,pysat} look for a
+linear map satisfying \eqref{eq:adm} on all of \(E\). Run on every
 class of Table~\ref{tab:classes} and on the \(43\) classes that arise
-for \(m=9\), look for a linear map satisfying \eqref{eq:adm} on all of
-\(E\) and find none. An outside reader reran this
+for \(m=9\), they find none. An outside reader reran this
 search with a separately written program and obtained the same result.
 It takes about \(45\) core-hours and is not needed for the proof; its
 programs and logs are in \pathcode{verification/release16/search/}.
