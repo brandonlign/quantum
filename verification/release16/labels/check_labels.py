@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The label check for the [[16,5,5]] proof (Section 6 of papers/sixteen/main.tex).
+"""The label check for the [[16,5,5]] proof (Sections 5 and 6 of papers/sixteen/main.tex).
 
 Notation as in the paper.  For a lightest stabilizer word p = Z^m with support T
 (m = 6, 7, 8) and a shortened code C on the other L = 16 - m qubits, the single-qubit
-operators Z_i (i in T) receive labels xi_i in W/C = F_2^10.  Lemma 6.1 says a code
+operators Z_i (i in T) receive labels xi_i in W/C = F_2^10.  Lemma 5.3 says a code
 would give labels with
 
     xi_1 + ... + xi_m = 0,  and  delta(sum_{i in A} xi_i) >= 5 - min(|A|, m - |A|)
@@ -13,16 +13,16 @@ where delta(u) is the least weight of an operator outside T with syndrome u.
 
 For every class in census/cells.json this program
   1. computes delta for all 1024 syndromes by breadth-first search;
-  2. lists every set of m labels meeting the conditions (Proposition 6.2): it picks
+  2. lists every set of m labels meeting the conditions (Proposition 6.1): it picks
      labels in increasing order, pruning only on necessary conditions, takes the last
      label to be the sum of the others, and then tests every subset;
   3. for each set found, computes U = {r in C^perp : <r, y_i> = 0 for all i} (y_i any
      operator with label xi_i), finds two operators in U that anticommute, and checks
-     the three properties of Lemma 6.3 directly on Pauli strings.
+     the three properties of Lemma 6.2 directly on Pauli strings.
 
 Positive control: the same steps on the known [[16,4,5]] code in q1645.txt.  Its true
 labels must pass the conditions and be found by the search, and its U must be
-isotropic (all of U commutes), as Lemma 6.3 says it must be for a real code.
+isotropic (all of U commutes), as Lemma 6.2 says it must be for a real code.
 
 Standard library only.  Usage: python3 check_labels.py   (a few minutes)
 """
@@ -112,7 +112,7 @@ def coset_table(perp, L):
 
 
 def label_sets(delta, m):
-    """Every sorted m-set of labels satisfying the conditions of Lemma 6.1."""
+    """Every sorted m-set of labels satisfying the conditions of Lemma 5.3."""
     deep = sorted(s for s in delta if delta[s] >= 4)          # |A| = 1
     index = {s: i for i, s in enumerate(deep)}
     adj = [0] * len(deep)                                     # |A| = 2
@@ -170,7 +170,7 @@ def anticommuting_pair(Cbasis, ys, L):
 
 
 def check_pair(r1, r2, Cbasis, ys, L):
-    """The three properties of Lemma 6.3, checked on the operators themselves."""
+    """The three properties of Lemma 6.2, checked on the operators themselves."""
     for r in (r1, r2):
         assert all(symp(r, c, L) == 0 for c in Cbasis)   # 1. commutes with C
         assert all(symp(r, y, L) == 0 for y in ys)       # 2. commutes with each label
