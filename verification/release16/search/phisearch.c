@@ -1,7 +1,7 @@
 /* Exact exhaustive search for the prefix map phi : E -> W/C (see full.py for the mathematics).
    Input (stdin): m N  then N values dmin[0..N-1]  then  nlow, then nlow lines "c t" (coordinate of a
    nonzero element of E in the basis Z_0..Z_{m-2}, X_0X_{m-1}..X_{m-2}X_{m-1}; t = 5 - cost > 0).
-   Symmetry breaking (sound: Lemma 10 of the paper): xi_0 < xi_1 < ... < xi_{m-1} where xi_i = phi(Z_i),
+   Symmetry breaking (sound because permuting the qubits of T and swapping X and Y on one of them preserve p and the conditions): xi_0 < xi_1 < ... < xi_{m-1} where xi_i = phi(Z_i),
    xi_{m-1} = xor of the others;  and phi(X_iX_{m-1}) < phi(X_iX_{m-1}) ^ xi_i  for i < m-1.
    Output: number of nodes and FOUND/NONE (stops at first solution unless argv[1] == "all"). */
 #include <stdio.h>

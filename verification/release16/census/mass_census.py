@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Section 7.3: orbit-stabilizer mass check for the length-ten census.
+"""Orbit-stabilizer mass check for the length-ten census (second check, Section 7 of
+papers/sixteen/main.tex).
 
-This script recomputes the lengthening census of Section 7 with a different
+This script recomputes the lengthening census with a different
 graph encoding from s7_census.py, and checks in every cell that
 
     sum_P (m! 6^m / |Aut P|) ext_r(P)  =  sum_D ((m+1)! 6^(m+1) / |Aut D|),

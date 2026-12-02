@@ -45,11 +45,13 @@ distance five. The main result is that no binary \(\qc{16,5,5}\)
 stabilizer code exists, pure or degenerate. Integer certificates for
 refined weight enumerators show that such a code would be pure, and its
 lightest nonzero stabilizer would have weight \(m\) between \(6\) and
-\(8\). Shortening on a lightest stabilizer leaves an additive code in one
-of \(3{,}914\) known classes. The single-qubit \(Z\) operators on the
-support of that stabilizer then receive labels that must satisfy simple
-weight conditions. A short search finds ten label sets that meet them,
-and each one would force two stabilizers to anticommute. For the upper
+\(8\). Shortening on a lightest stabilizer and keeping eight of the
+remaining qubits leaves one of \(1{,}579\) additive codes of length
+eight, together with at most two planes of cosets; a double count proves
+this list complete. The single-qubit \(Z\) operators on the support of
+that stabilizer then receive labels that must satisfy simple weight
+conditions. An elimination on candidate labels leaves fourteen label
+sets, and each one would force two stabilizers to anticommute. For the upper
 bound, we give twelve explicit generators of a pure \(\qc{17,5,5}\) code.
 Grassl's tables left both \(\qc{16,5}\) and \(\qc{17,5}\) open between
 distance four and five; these results settle both entries.
@@ -147,9 +149,14 @@ nine. Hence the minimum stabilizer weight is \(m\in\{6,7,8\}\).
 stabilizer \(p\) of minimum weight \(m\), and let \(T\) be its support.
 Keep only the centralizer operators that act as the identity \(I\) on
 \(T\), and delete the coordinates in \(T\). This produces a
-\emph{shortened code} \(C\) on the remaining \(16-m\) qubits. Up to
-code equivalence, \(C\) must belong to one of \(3{,}914\) known classes,
-which we reconstruct and certify complete. The remaining centralizer
+\emph{shortened code} \(C\) on the remaining \(16-m\) qubits. We first
+show that \(p\) is the only nonzero stabilizer inside \(T\), using the
+fact that no additive code of length eight has \(2^7\) words and
+minimum weight five. Restricting \(C\) to a window of eight qubits then
+leaves an additive \((8,2^6,{\geq}5)_4\) code, which is one of
+\(1{,}579\) codes up to equivalence, and the \(8-m\) other qubits add at
+most two planes of cosets. We prove this list complete by counting
+labeled codes in two ways. The remaining centralizer
 operators define a linear map \(M\) from local operators on \(T\) to
 \emph{cosets} of \(C\) (shifted copies \(w+C\)). Purity forces every
 nonidentity local operator of weight \(j\) to map to a coset whose
@@ -158,12 +165,15 @@ lightest word has weight at least \(5-j\).
 \emph{Step 3: label the qubits of \(T\).} Each single-qubit operator
 \(Z_i\) on \(T\) receives the coset \(\xi_i=M(Z_i)\) as its label. The
 labels sum to zero, and Step~2 imposes a weight condition on every
-subset sum. A computer search over all \(3{,}914\) classes yields only
-ten label sets that meet these conditions. For each of the ten, we
-exhibit two operators outside \(T\) that would have to extend to two
-anticommuting stabilizers, which is impossible. As a check, we
-run the same program on a known \(\qc{16,4,5}\) code; it recovers the
-code's actual labels and finds no such anticommuting pair.
+subset sum. Rather than search over sets of labels, we delete
+candidate labels, and pairs of them, that cannot be completed to a full
+set summing to zero. Only fourteen label sets survive. For each of them,
+we exhibit two operators outside \(T\) that would have to extend to two
+anticommuting stabilizers, which is impossible. As a check, we run the
+same elimination on a known \(\qc{16,4,5}\) code; it keeps the code's
+actual labels, and they give no anticommuting pair. The whole
+computation takes about twenty seconds and uses only the Python standard
+library.
 
 \begin{figure}[htbp]
 \centering
@@ -172,9 +182,9 @@ code's actual labels and finds no such anticommuting pair.
  text width=4.1cm,minimum height=1.05cm,align=center,font=\small},
  node distance=0.5cm and 0.45cm]
 \node[box] (a) {Pure; minimum stabilizer weight \(m\in\{6,7,8\}\)};
-\node[box,right=of a] (b) {Shorten on a weight-\(m\) word:\\ \(C\) is one of \(3{,}914\) classes};
+\node[box,right=of a] (b) {Shorten on a weight-\(m\) word:\\ \(C\) is built from one of \(1{,}579\) eight-qubit codes};
 \node[box,right=of b] (c) {Each \(Z_i\) on \(T\) gets a label;\\ purity gives weight conditions};
-\node[box,below=of c] (d) {Ten label sets pass; each forces two anticommuting stabilizers};
+\node[box,below=of c] (d) {Fourteen label sets remain; each forces two anticommuting stabilizers};
 \node[box,left=of d] (e) {No \(\qc{16,5,{\geq}5}\) code};
 \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
 \end{tikzpicture}
@@ -205,9 +215,10 @@ certificates with a structural reduction and a short finite search, in
 the spirit of the proof by Bierbrauer et al.\ \cite{bierbrauer} that no
 \(\qc{13,5,4}\) code exists. Weight-enumerator methods have also settled
 the existence of several small codes of maximal distance \cite{hgs,hg}.
-Our argument builds on the classification of small additive codes of
-distance five by Grassl, Krotov, Sok and Sol\'e \cite{dodeca}, the
-nonexistence of an additive \([15,5,9]_4\) code due to Bierbrauer et
+Our count of \(1{,}579\) eight-qubit codes agrees with the
+classification of small additive codes of distance five by Grassl,
+Krotov, Sok and Sol\'e \cite{dodeca}, although the proof does not depend
+on it. The argument builds on the nonexistence of an additive \([15,5,9]_4\) code due to Bierbrauer et
 al.\ \cite{bierbrauer15}, the binary symplectic model of stabilizer
 codes \cite{crss}, and the quantum MacWilliams and shadow identities
 \cite{shorlaflamme,rains98,rains}. The same approach also shows that no
@@ -224,9 +235,9 @@ reproduce all computations. Section~\ref{sec:code} presents the
 \(\qc{17,5,5}\) code, proves Theorem~\ref{thm:code}, and deduces
 Corollary~\ref{cor:length}. Appendix~\ref{app:purity} records the
 explicit Krawtchouk and shadow formulas, the five certificate multiplier
-lists, and the parity calculation; Appendix~\ref{app:census} proves
-completeness of the code census; and Appendix~\ref{app:pairs} lists the
-ten label sets with their anticommuting pairs.
+lists, and the parity calculation; Appendix~\ref{app:lists} proves
+the code lists complete; and Appendix~\ref{app:pairs} lists the
+fourteen label sets with their anticommuting pairs.
 
 %=====================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -314,11 +325,12 @@ Symbol & Meaning \\\midrule
 \(T\) & Support of \(p\): the \(m\) qubits \(\{0,\ldots,m-1\}\) where \(p\) is nontrivial. \\
 \(W\) & Operators acting as \(I\) on \(T\) (identified with \(V_{16-m}\) outside \(T\)). \\
 \(C\) & Shortened centralizer \(S^\perp\cap W\), an additive \((16-m,2^{22-2m},{\geq}5)_4\) code. \\
-\(\delta(u)\) & Minimum weight of an operator in \(W\) with syndrome \(u\in\F^{10}\) (coset weight). \\
+\(\delta(u)\) & Coset weight: minimum weight of an operator in the coset \(u\in W/C\) (\(1024\) cosets). \\
+\(J,Q,B\) & Window of eight qubits outside \(T\), the \(8-m\) moved qubits, and the \((8,2^6,{\geq}5)_4\) code of words of \(C\) that are \(I\) on \(Q\). \\
 \(E\) & Local operators on \(T\) commuting with \(p\), modulo \(p\): \((p^\perp\cap V_T)/\langle p\rangle\), dimension \(2m-2\). \\
 \(\cost(e)\) & Cost of \(e=v+\langle p\rangle\in E\): \(\min\{\wt(v),\wt(v+p)\}\). \\
-\(M\) & Linear extension map \(E\to W/C=\F^{10}\) assigning each \(e\in E\) its outside-\(T\) coset. \\
-\(\xi_i\) & Label of qubit \(i\in T\): the syndrome \(M(Z_i)\in\F^{10}\). \\
+\(M\) & Linear extension map \(E\to W/C\) assigning each \(e\in E\) its outside-\(T\) coset. \\
+\(\xi_i\) & Label of qubit \(i\in T\): the coset \(M(Z_i)\in W/C\). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -370,9 +382,9 @@ word of \(S^\perp\), so it has weight at least \(t\).
 In this section we prove that any \(\qc{16,5,{\geq}5}\) code is pure to
 distance five and has minimum stabilizer weight \(m\) in \(\{6,7,8\}\).
 Purity is essential for Section~\ref{sec:map}, where it turns the
-extension problem into a weight inequality, and the lower bound
-\(m\geq6\) keeps the shortened codes of Section~\ref{sec:shorten} at
-length at most ten.
+extension problem into a weight inequality, and the bounds on \(m\)
+leave between eight and ten qubits outside a lightest stabilizer, as
+Section~\ref{sec:shorten} requires.
 
 From now on, let \(S\) be a hypothetical \(\qc{16,5,{\geq}5}\) code, so
 \(|S|=2^{11}=2048\). Distance five rules out centralizer words outside
@@ -582,11 +594,90 @@ Appending zero coordinates up to length fifteen produces an additive
 Fix a stabilizer word \(p\in S\) of minimum weight \(m\in\{6,7,8\}\),
 and let \(T\) be its support. After a code equivalence, we may assume
 that \(T=\{0,\ldots,m-1\}\) and \(p=Z^m\). Let \(W=V_{T^c}\) denote the
-space of operators supported on the remaining \(f=16-m\) coordinates.
+space of operators supported on the remaining \(f=16-m\geq8\)
+coordinates.
 
 We first show that \(p\) is the unique nonzero stabilizer word supported
 inside \(T\). This determines the exact dimension of the shortened
-centralizer \(C=S^\perp\cap W\).
+centralizer \(C=S^\perp\cap W\). The proof rests on one fact about
+additive codes of length eight.
+
+\begin{lemma}[Length eight]\label{lem:len8}
+There is no additive \((8,2^7,{\geq}5)_4\) code.
+\end{lemma}
+\begin{proof}
+Suppose \(D\) is such a code, and write its words as \(c(u)\) for
+messages \(u\in\F^7\). Each coordinate \(j\) contributes two linear
+functionals of \(u\), its \(X\) bit and its \(Z\) bit; let \(\Pi_j\) be
+their span in the dual space \((\F^7)^*\), enlarged to a plane
+(a two-dimensional subspace) if its dimension is less than two. If
+\(u\neq0\) annihilates \(\Pi_j\), then \(c(u)\) is \(I\) at coordinate
+\(j\). So if four of the planes failed to span \((\F^7)^*\), a nonzero
+message annihilating all four would give a codeword of weight at most
+four. Hence any four of the eight planes span \((\F^7)^*\).
+
+Four planes have eight basis vectors in a seven-dimensional space, so
+the vectors satisfy exactly one linear relation. Grouping its terms by
+plane, the relation writes \(0\) as a sum of one nonzero vector from
+each plane in a set of at least two planes, its \emph{support}. Two
+different relations never fit inside one set of four planes. It follows
+that at most one pair of planes meets nontrivially (two such pairs lie
+in a common set of four), and that two relations supported on three
+planes never share two planes. A support of size two lies in
+\(\binom62=15\) sets of four planes, and at most \(\lfloor 28/3\rfloor=9\)
+supports of size three, each in five sets of four, can be packed without
+sharing a pair. These cover at most \(15+45=60<\binom84=70\) sets of
+four, so some four planes have their relation supported on all four.
+Choosing bases of these planes adapted to the relation, we may take
+them to be
+\[
+ \langle e_1,e_4\rangle,\quad \langle e_2,e_5\rangle,\quad
+ \langle e_3,e_6\rangle,\quad \langle e_1+e_2+e_3,e_7\rangle
+\]
+for a basis \(e_1,\ldots,e_7\) of \((\F^7)^*\). We call these four planes
+the \emph{frame}.
+
+The rest is a finite check over the \(2{,}667\) planes of
+\((\F^7)^*\). A fifth plane must span \((\F^7)^*\) together with any
+three planes of the frame; \(860\) planes do. Permuting the four frame
+planes and adding the relation vector of each frame plane to its second
+basis vector gives \(4!\cdot2^4=384\) linear maps that preserve the frame,
+and the \(860\) planes fall into the ten orbits of
+Table~\ref{tab:len8}. Fix a representative fifth plane from each orbit.
+The last three planes must each be compatible with the five fixed planes
+(every four planes span), and any two of them must be compatible with
+each other and the fixed planes. In the graph on the compatible planes
+joining two compatible planes, the last three planes would form a
+triangle. Eight orbits give no triangle. The other two give four
+triangles each, but the three planes of each triangle span only a
+four-dimensional subspace, so with any one frame plane they span at most
+six dimensions. So no choice of the last three planes works, and \(D\)
+does not exist.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The ten orbits of fifth planes in the proof of
+Lemma~\ref{lem:len8}. A representative plane is spanned by the two
+given vectors, written as integers whose binary digits are the
+coordinates in the basis \(e_1,\ldots,e_7\) (so the frame planes are
+\(\langle1,8\rangle,\langle2,16\rangle,\langle4,32\rangle,\langle7,64\rangle\)).
+``Planes'' counts the compatible sixth planes, and ``edges'' and
+``triangles'' refer to the compatibility graph on them.}\label{tab:len8}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Representative&Orbit size&Planes&Edges&Triangles\\\midrule
+\(\langle1,120\rangle\)&16&0&0&0\\
+\(\langle3,120\rangle\)&12&0&0&0\\
+\(\langle8,112\rangle\)&64&6&0&0\\
+\(\langle10,112\rangle\)&192&36&0&0\\
+\(\langle24,96\rangle\)&48&16&0&0\\
+\(\langle24,97\rangle\)&96&48&0&0\\
+\(\langle24,104\rangle\)&96&36&0&0\\
+\(\langle24,105\rangle\)&96&54&0&0\\
+\(\langle28,97\rangle\)&48&122&56&4\\
+\(\langle28,104\rangle\)&192&122&56&4\\\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{lemma}\label{lem:rankone}
 The only stabilizer words supported on \(T\) are \(0\) and \(p\):
@@ -595,87 +686,152 @@ The only stabilizer words supported on \(T\) are \(0\) and \(p\):
 \begin{proof}
 Let \(r=\dim(S\cap V_T)\) and suppose \(r\geq2\). By
 Corollary~\ref{cor:pure}, Lemma~\ref{lem:heavy} and
-Lemma~\ref{lem:shorten}, \(S^\perp\cap W\) is an additive
-\((16-m,2^{21-2m+r},{\geq}5)_4\) code. Any subspace of dimension
-\(23-2m\) inside it is a
-\[
- (10,2^{11},{\geq}5)_4,\qquad (9,2^{9},{\geq}5)_4,\qquad\text{or}\qquad
- (8,2^{7},{\geq}5)_4
-\]
-code, for \(m=6,7,8\) respectively. The lengthening census of
-Section~\ref{sec:census} enumerates all additive codes with these
-parameters and finds none, so this case cannot occur.
+Lemma~\ref{lem:shorten}, \(C=S^\perp\cap W\) is an additive
+\((f,2^{21-2m+r},{\geq}5)_4\) code. Choose eight of its \(f\)
+coordinates and keep only the words of \(C\) that equal \(I\) on the
+other \(f-8=8-m\) coordinates. Each of those coordinates imposes at most
+two linear conditions, so the words kept form a subspace of dimension at
+least \((21-2m+r)-2(8-m)=5+r\geq7\). Deleting the other coordinates does
+not change any weight, so this gives an additive code of length eight,
+dimension at least seven and minimum weight at least five, contrary to
+Lemma~\ref{lem:len8}.
 \end{proof}
 
 By Lemmas~\ref{lem:shorten} and~\ref{lem:rankone} (with \(r=1\)), the
 shortened centralizer \(C=S^\perp\cap W\) is an additive
-\((16-m,2^{22-2m},{\geq}5)_4\) code. Its symplectic dual \(C^\perp\)
-inside \(W\) has dimension \(2(16-m)-(22-2m)=10\) for every
-\(m\in\{6,7,8\}\). Fix a basis \(v_1,\ldots,v_{10}\) of \(C^\perp\). For
-\(w\in W\), define its \emph{syndrome} to be the \(10\)-bit vector of
-inner products
+\((f,2^{22-2m},{\geq}5)_4\) code. Its symplectic dual \(C^\perp\)
+inside \(W\) has dimension \(2f-(22-2m)=10\) for every
+\(m\in\{6,7,8\}\), so the quotient \(W/C\) has \(1024\) elements. For
+each coset \(u\in W/C\), define its coset weight
 \[
- \sigma(w)=(\langle v_1,w\rangle,\ldots,\langle v_{10},w\rangle)\in\F^{10}.
+ \delta(u)=\min\{\wt(w):w\in u\},
 \]
-Because \(\ker\sigma=C\), two words in \(W\) have the same syndrome if
-and only if they lie in the same coset of \(C\). Thus \(\sigma\)
-identifies \(W/C\) with \(\F^{10}\). For each syndrome \(u\in\F^{10}\),
-define its coset weight
+the minimum weight of a word outside \(T\) in that coset. We have
+\(\delta(0)=0\), and \(\delta\) depends only on \(C\).
+
+\subsection{An eight-qubit window}\label{sec:window}
+
+The proof of Lemma~\ref{lem:rankone} suggests looking at eight
+coordinates of \(W\) at a time. Choose a set \(J\) of eight coordinates
+outside \(T\), and let \(Q\) be the set of the other \(8-m\) coordinates
+outside \(T\); thus \(Q\) is empty for \(m=8\), has one element for
+\(m=7\), and has two for \(m=6\). We call the coordinates in \(Q\) the
+\emph{moved} qubits. For \(w\in W\), write \(w_J\) for its restriction to
+\(J\) and \(w_q\in\F^2\) for its letter at \(q\in Q\). Let
 \[
- \delta(u)=\min\{\wt(w):w\in W,\ \sigma(w)=u\},
+ B=\{c_J: c\in C,\ c_q=0\text{ for all }q\in Q\}\leq V_J,
 \]
-the minimum weight of a word outside \(T\) having syndrome \(u\). We
-have \(\delta(0)=0\), and the \(1024\) values of \(\delta\) depend only
-on \(C\).
+the words of \(C\) that are \(I\) on the moved qubits, restricted to
+\(J\).
 
-\subsection{The classifications}\label{sec:census}
+\begin{lemma}[Window]\label{lem:window}
+\begin{enumerate}[label=(\alph*)]
+\item \(B\) is an additive \((8,2^6,{\geq}5)_4\) code, and every letter
+ pattern on \(Q\) is the restriction to \(Q\) of some word of \(C\).
+\item For \(q\in Q\) and \(\alpha\in\F^2\), the restrictions \(c_J\) of
+ the words \(c\in C\) with \(c_q=\alpha\) and \(c_{q'}=0\) for
+ \(q'\in Q\setminus\{q\}\) form one coset \(\varphi_q(\alpha)\) of
+ \(B\). The map \(\varphi_q:\F^2\to V_J/B\) is linear and injective, so
+ its image \(P_q\) is a plane.
+\item The inclusion \(V_J\subseteq W\) induces an isomorphism
+ \(V_J/B\cong W/C\). Under it, the coset of \(w\in W\) corresponds to
+ \(w_J+\sum_{q\in Q}\varphi_q(w_q)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Each moved qubit imposes at most two linear conditions, so
+\(\dim B\geq(22-2m)-2(8-m)=6\), and every nonzero word of \(B\) has
+weight at least five. By Lemma~\ref{lem:len8}, \(\dim B\leq6\). Hence
+\(\dim B=6\), and the restriction map \(C\to V_Q\), whose kernel is
+\(B\), has image of dimension \((22-2m)-6=2(8-m)=\dim V_Q\).
 
-We may replace \(C\) by any equivalent additive code: applying a
-coordinate permutation and coordinate-wise letter permutations on \(W\)
-maps \(S\) to another \(\qc{16,5,{\geq}5}\) code with the same \(T\) and
-\(p\), while replacing \(C\) by an equivalent code. It therefore
-suffices to test one representative from each equivalence class.
+(b) By (a), such words exist; two of them differ by a word of \(C\) that
+is \(I\) on \(Q\), so their restrictions to \(J\) differ by an element of
+\(B\). Linearity is clear. If \(\varphi_q(\alpha)=0\) for some
+\(\alpha\neq0\), then some \(c\in C\) has \(c_J\in B\), letter \(\alpha\)
+at \(q\) and \(I\) elsewhere on \(Q\); subtracting the word of \(C\) that
+restricts to \(c_J\) leaves a word of weight one in \(C\), which is
+impossible.
 
-Grassl, Krotov, Sok and Sol\'e \cite[Table~1]{dodeca} determined the
-number of equivalence classes in all three parameter families
-(Table~\ref{tab:classes}), giving \(3{,}914\) classes in total. Because
-they published class counts rather than explicit code representatives,
-we reconstructed the complete list of representatives via a
-\emph{lengthening census} and certified completeness with an
-orbit-stabilizer identity.
+(c) A word of \(V_J\) lies in \(C\) exactly when it lies in \(B\), so
+\(V_J/B\to W/C\) is injective, and both spaces have dimension \(10\).
+Given \(w\in W\), choose \(c\in C\) with \(c_q=w_q\) for every
+\(q\in Q\), as (a) allows. By (b) and linearity, \(c_J\) lies in the coset
+\(\sum_q\varphi_q(w_q)\), and \(w-c=w_J-c_J\) lies in \(V_J\) and in
+the coset of \(w\).
+\end{proof}
+
+For a coset \(x\in V_J/B\), let \(\delta_B(x)\) be the minimum weight of
+a word of \(V_J\) in \(x\). Call a plane \(P\leq V_J/B\) \emph{deep} if
+\(\delta_B(a)\geq4\) for its three nonzero elements, and call two deep
+planes \(P,P'\) \emph{compatible} if \(\delta_B(a+a')\geq3\) for all
+nonzero \(a\in P\) and \(a'\in P'\).
+
+\begin{corollary}\label{cor:window}
+Under the isomorphism of Lemma~\ref{lem:window}(c),
+\begin{equation}\label{eq:restore}
+ \delta(x)=\min\Bigl\{\,\bigl|\{q:a_q\neq0\}\bigr|+
+ \delta_B\Bigl(x+\sum_{q\in Q}a_q\Bigr)\;:\;a_q\in P_q\text{ for each }q\in Q\Bigr\}.
+\end{equation}
+Every plane \(P_q\) is deep, and when \(m=6\) the two planes are
+compatible.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:window}(c), the words \(w\in W\) in the coset \(x\) are
+those with \(w_J\in x+\sum_q\varphi_q(w_q)\), and
+\(\wt(w)=\wt(w_J)+|\{q:w_q\neq0\}|\). Minimizing first over \(w_J\) and
+then over the letters \(w_q\) gives \eqref{eq:restore}. The words of
+\(C\) are the words in the coset \(x=0\). A word of \(C\) with a single
+nonidentity letter on \(Q\), at \(q\), has weight
+\(1+\wt(w_J)\geq5\) with \(w_J\) ranging over a nonzero coset in
+\(P_q\), so \(P_q\) is deep; with two nonidentity letters, it has weight
+\(2+\wt(w_J)\geq5\), which gives compatibility.
+\end{proof}
+
+\subsection{The eight-qubit codes}\label{sec:census}
+
+We may replace \(B\) by any equivalent code. Permuting the coordinates of
+\(J\) and permuting letters on each of them extends to an equivalence of
+the whole code that fixes \(T\), \(p\) and \(Q\), and it replaces \(B\)
+by an equivalent code. Permuting letters at a moved qubit \(q\) changes
+\(\varphi_q\) but not its image \(P_q\), and swapping the two moved
+qubits when \(m=6\) swaps \(P_q\) and \(P_{q'}\). By
+Lemma~\ref{lem:window} and Corollary~\ref{cor:window}, it therefore
+suffices to consider one representative \(B\) of each equivalence class
+of additive \((8,2^6,{\geq}5)_4\) codes, together with a deep plane when
+\(m=7\), or an unordered pair of compatible deep planes when \(m=6\). We
+call each such choice a \emph{case}; \eqref{eq:restore} then computes
+\(\delta\) on all of \(W/C\).
+
+\begin{proposition}\label{prop:lists}
+Up to equivalence there are exactly \(43\) additive
+\((7,2^4,{\geq}5)_4\) codes and exactly \(1{,}579\) additive
+\((8,2^6,{\geq}5)_4\) codes.
+\end{proposition}
+
+Appendix~\ref{app:lists} gives the proof. Its idea is to count labeled
+codes with a marked coordinate in two ways: by the listed classes, and
+by deleting the marked coordinate, which leaves a shorter code and a deep
+plane. Starting from five elementary types of codes of length six, the
+two counts agree at length seven and at length eight, so neither list
+can miss a class. The count \(1{,}579\) agrees with Table~1 of Grassl,
+Krotov, Sok and Sol\'e \cite{dodeca}, but the proof does not use it.
+Table~\ref{tab:classes} lists the resulting cases. Throughout the paper,
+class numbers refer to the zero-based order of the representatives in
+\pathcode{cells.json}.
 
 \begin{table}[htbp]
 \centering\small
-\caption{The shortened codes. Classes are equivalence classes of
-\((16-m,2^{22-2m},{\geq}5)_4\) codes; the mass is
-\(\sum_C \ell!\,6^\ell/|\Aut C|\), the number of labeled codes, at
-length \(\ell=16-m\).}\label{tab:classes}
-\begin{tabular}{@{}cccrr@{}}\toprule
-\(m\)&Length \(\ell\)&Binary dimension&Classes&Labeled mass\\\midrule
-6&10&10&37&2,333,060,795,842,560\\
-7&9&8&2,298&7,958,195,288,064,000\\
-8&8&6&1,579&98,005,190,492,160\\\bottomrule
+\caption{The cases. For \(m=7\) and \(m=6\), the moved qubits are
+recorded by one deep plane or by an unordered pair of compatible deep
+planes in \(V_J/B\), for each of the \(1{,}579\) codes \(B\).}\label{tab:classes}
+\begin{tabular}{@{}cccr@{}}\toprule
+\(m\)&Moved qubits&Data of a case&Cases\\\midrule
+8&0&\(B\)&1,579\\
+7&1&\(B\) and a deep plane&21,759\\
+6&2&\(B\) and two compatible deep planes&883\\\bottomrule
 \end{tabular}
 \end{table}
-
-Briefly, the census builds all additive codes of minimum weight at least
-five one coordinate at a time, starting from the unique zero code of
-length four. At each length, it extends every parent code by one
-coordinate. It then removes equivalent duplicates and computes
-automorphism group orders \(|\Aut C|\) by encoding each code as a
-colored graph and running nauty \cite{nauty}. Finally, it verifies an
-orbit-stabilizer mass identity showing that no equivalence class was
-omitted. Appendix~\ref{app:census} presents the lengthening bijection,
-the mass identity~\eqref{eq:mass}, its completeness proof, and the
-graph-encoding lemma (Lemma~\ref{lem:graph}).
-
-Run up to \((10,2^{10})\), the census reproduces all three class counts
-in Table~\ref{tab:classes}. Run up to \((10,2^{11})\), it confirms that
-the \((10,2^{11})\), \((9,2^9)\) and \((8,2^7)\) families needed in
-Lemma~\ref{lem:rankone} are empty. The representatives stored in
-\pathcode{cells.json} agree with the canonical forms generated by the
-census. Throughout the paper, class numbers refer to the zero-based
-order of representatives in that file.
 
 %=====================================================================
 \section{The extension map and the labels}\label{sec:map}
@@ -706,7 +862,7 @@ of the two weights:
 \begin{lemma}[Extension map]\label{lem:map}
 For \(v\in p^\perp\cap V_T\), the set
 \(\{w\in W:v+w\in S^\perp\}\) is a coset of \(C\). The resulting map
-induces a linear map \(M:E\to W/C=\F^{10}\) such that
+induces a linear map \(M:E\to W/C\) such that
 \begin{equation}\label{eq:adm}
  \cost(e)+\delta(Me)\geq5\qquad\text{for every nonzero }e\in E.
 \end{equation}
@@ -735,9 +891,9 @@ forces \(\delta(Me)\geq4\). In plain terms, every word outside \(T\)
 that extends \(Z_0\) to a centralizer word must have weight at least
 four; otherwise their sum would be a nonzero centralizer word of weight
 at most four, violating purity. Similarly, \(Z_0Z_1\) has cost \(2\), so
-its image \(M(Z_0Z_1)=M(Z_0)+M(Z_1)\) must avoid all syndromes with
+its image \(M(Z_0Z_1)=M(Z_0)+M(Z_1)\) must avoid all cosets with
 \(\delta\leq2\). In particular, this sum is nonzero, so \(Z_0\) and
-\(Z_1\) cannot receive the same syndrome. Classes with \(\cost(e)\geq5\)
+\(Z_1\) cannot receive the same coset. Classes with \(\cost(e)\geq5\)
 impose no constraint, because \(\delta\geq0\) always.
 \end{example}
 
@@ -751,7 +907,7 @@ For each \(i\in T\), write \(Z_i\) for the operator \(Z\) on coordinate
 \(i\). Since \(Z_i\) commutes with \(p=Z^m\), its class lies in \(E\).
 We call its image
 \[
- \xi_i=M(Z_i)\in\F^{10}
+ \xi_i=M(Z_i)\in W/C
 \]
 the \emph{label} of coordinate \(i\). For a subset \(A\subseteq T\), set
 \(Z_A=\prod_{i\in A}Z_i\) and \(\xi_A=\sum_{i\in A}\xi_i\).
@@ -779,48 +935,129 @@ every nonempty proper subset gives a nontrivial bound. Each single label
 must satisfy \(\delta\geq4\), each sum of two labels must satisfy
 \(\delta\geq3\), each sum of three must satisfy \(\delta\geq2\), and
 when \(m=8\) no four labels may sum to zero. Larger subsets duplicate
-these conditions because \(\xi_A=\xi_{T\setminus A}\).
+these conditions because \(\xi_A=\xi_{T\setminus A}\). In particular,
+no four labels sum to zero for any \(m\in\{6,7,8\}\): for \(m=6\) or
+\(7\), the other \(m-4\) labels would then sum to zero, violating the
+condition on two or three labels.
 
 %=====================================================================
 \section{Ruling out the labels}\label{sec:labels}
 
-A \emph{label set} for \(C\) is a set of \(m\) vectors in \(\F^{10}\)
-that sum to zero and satisfy~\eqref{eq:labels}. By
-Lemma~\ref{lem:labels}, every \(\qc{16,5,{\geq}5}\) code with shortened
-code \(C\) determines a label set for \(C\). In this section we find all
-label sets across all \(3{,}914\) classes and show that none of them can
-arise from a stabilizer code.
+A \emph{label set} for a case is a set of \(m\) cosets in \(W/C\) that
+sum to zero and satisfy~\eqref{eq:labels}. By Lemma~\ref{lem:labels},
+every \(\qc{16,5,{\geq}5}\) code determines a label set for its case. In
+this section we find every label set that can occur, without searching
+over sets of labels, and show that none of them can arise from a
+stabilizer code.
+
+\subsection{Eliminating candidate labels}
+
+Call a coset \(x\) a \emph{candidate} if \(\delta(x)\geq4\), and call two
+candidates \(x,y\) \emph{compatible} if \(\delta(x+y)\geq3\). Every label
+is a candidate, and any two labels are compatible. The following
+necessary condition uses only the fact that the labels sum to zero. To
+state it, we attach a parity bit to each coset and work in
+\((W/C)\times\F\).
+
+\begin{lemma}[Completion]\label{lem:completion}
+Let \(\Lambda\) be a label set, let \(A\subseteq\Lambda\) with
+\(r=m-|A|\geq1\), and let \(t=\sum_{x\in A}x\). If \(V\) is a set of
+cosets containing \(\Lambda\setminus A\), then \(|V|\geq r\) and
+\((t,r\bmod2)\) lies in the span of \(\{(v,1):v\in V\}\). Moreover, if
+\(|V|=r\) then \(\sum_{v\in V}v=t\), and if \(|V|=r+1\) then
+\(t+\sum_{v\in V}v\in V\).
+\end{lemma}
+\begin{proof}
+The \(r\) elements of \(\Lambda\setminus A\) lie in \(V\) and sum to
+\(t\), because all of \(\Lambda\) sums to zero. Adding the vectors
+\((v,1)\) over them gives \((t,r\bmod2)\). If \(|V|=r\) then
+\(V=\Lambda\setminus A\). If \(|V|=r+1\), then \(V\) is
+\(\Lambda\setminus A\) plus one more element \(v_0\), and
+\(t+\sum_V v=v_0\).
+\end{proof}
+
+We apply Lemma~\ref{lem:completion} to a graph \(G\) whose vertices are
+candidates and whose edges join compatible candidates; initially \(G\)
+contains all of them. Write \(N(x)\) for the neighbors of \(x\) in \(G\).
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Vertex rule.} Delete \(x\) if Lemma~\ref{lem:completion} fails
+ for \(A=\{x\}\) and \(V=N(x)\).
+\item \emph{Pair rule.} For an edge \(xy\), let \(V_{xy}\) be the set of
+ \(z\in N(x)\cap N(y)\) with \(\delta(x+y+z)\geq2\). Delete the edge if
+ Lemma~\ref{lem:completion} fails for \(A=\{x,y\}\) and \(V=V_{xy}\).
+\item \emph{Conditional rule.} Before testing an edge \(xy\), remove from
+ \(V_{xy}\) every \(z\) for which Lemma~\ref{lem:completion} fails with
+ \(A=\{x,y,z\}\) and \(V\) the set of \(w\in V_{xy}\cap N(z)\) with
+ \(\delta(x+z+w)\geq2\), \(\delta(y+z+w)\geq2\) and \(w\neq x+y+z\).
+ Repeat until no further \(z\) is removed. These removals apply only
+ while \(xy\) is being tested.
+\end{enumerate}
+We apply the rules until nothing changes, and call the final graph the
+\emph{core} of the case.
+
+\begin{lemma}\label{lem:core}
+Every label set for a case is a set of pairwise adjacent vertices of
+its core.
+\end{lemma}
+\begin{proof}
+Let \(\Lambda\) be a label set, and suppose its elements are pairwise
+adjacent vertices of \(G\) before some step. For \(x\in\Lambda\), the set
+\(\Lambda\setminus\{x\}\) lies in \(N(x)\), so Lemma~\ref{lem:completion}
+holds and the vertex rule keeps \(x\). For \(x,y\in\Lambda\), the
+conditions on three labels put \(\Lambda\setminus\{x,y\}\) inside
+\(V_{xy}\). For \(z\in\Lambda\setminus\{x,y\}\), the set
+\(\Lambda\setminus\{x,y,z\}\) lies in the set \(V\) of the conditional
+rule, since no four labels sum to zero (Section~\ref{sec:map}); so no
+element of \(\Lambda\) is removed from \(V_{xy}\), and the pair rule
+keeps the edge \(xy\). By induction on the steps, \(\Lambda\) survives.
+\end{proof}
+
+Using fewer rules only enlarges the core, and Lemma~\ref{lem:core} still
+applies. For \(m=6\) and \(m=7\), the vertex and pair rules already give
+the cores below.
 
 \begin{proposition}\label{prop:labels}
-The \(3{,}914\) classes of Table~\ref{tab:classes} have exactly ten
-label sets in total: none for \(m=6\), one for \(m=7\) (class \(979\)),
-and nine for \(m=8\) (two in class \(1363\) and one in each of the
-classes \(23\), \(46\), \(78\), \(219\), \(1093\), \(1374\) and
-\(1380\)).
+The cases of Table~\ref{tab:classes} admit at most fourteen label sets.
+\begin{enumerate}[label=(\alph*)]
+\item \(m=6\): only \(14\) of the \(883\) cases have six or more
+ candidates, and all \(14\) cores are empty.
+\item \(m=7\): \(18{,}084\) of the \(21{,}759\) cases have seven or more
+ candidates. All but five cores are empty. In each of the five, with
+ \(B\) the classes \(83\), \(156\), \(174\), \(788\) and \(1103\), the core
+ consists of exactly seven pairwise adjacent candidates summing to zero,
+ so it is the only possible label set.
+\item \(m=8\): \(1{,}565\) of the \(1{,}579\) cores are empty. The other
+ cores have eight vertices (classes \(23\), \(46\), \(78\), \(219\),
+ \(1093\), \(1374\), \(1380\)), ten vertices (classes \(104\), \(138\),
+ \(153\), \(206\), \(373\), \(563\)) or twelve vertices (class \(1363\)).
+ Exactly nine sets of eight core vertices satisfy every condition
+ of~\eqref{eq:labels}: one in each class with an eight-vertex core and
+ two in class \(1363\).
+\end{enumerate}
 \end{proposition}
 
-Because the weight conditions are strong, the search proving
-Proposition~\ref{prop:labels} is fast. For each class, a breadth-first
-search over single-coordinate steps computes \(\delta\) on all \(1024\)
-syndromes: a syndrome is reached in \(h\) steps if and only if it is the
-syndrome of a word of weight at most \(h\). The candidate labels are
-those syndromes with \(\delta\geq4\).
+The computation proving Proposition~\ref{prop:labels} is short. For each
+of the \(1{,}579\) codes \(B\), a breadth-first search over
+single-coordinate steps computes \(\delta_B\) on all \(1024\) cosets: a
+coset is reached in \(h\) steps if and only if it contains a word of
+weight at most \(h\). This gives the deep planes and compatible pairs of
+Table~\ref{tab:classes}, and \eqref{eq:restore} gives \(\delta\) for each
+case. In part (c), a core with ten vertices leaves out two of them, whose
+sum must equal the sum of all ten; fixing the smaller omitted vertex
+determines the other. Likewise, a twelve-vertex core leaves out four
+vertices, and three of them determine the fourth. Every remaining set of
+eight is then tested against all conditions in~\eqref{eq:labels}.
 
-The program selects labels in strictly increasing order, accepting a new
-label only if it satisfies the pair and triple conditions (and, when
-\(m=8\), the four-label condition) with the labels already chosen. The
-last label is not searched over; it is forced by the requirement that
-all \(m\) labels sum to zero. Every completed set is then checked
-against all conditions in~\eqref{eq:labels}. Each label set has a unique
-increasing ordering, and a branch is pruned only when a necessary
-condition fails, so the search is exhaustive. It finishes in about two
-minutes across all classes using only the Python standard library.
+For \(m=7\), the case built from class \(83\) is literally the code of
+class \(979\) in the length-nine list of the second check
+(Section~\ref{sec:proof}), with the same coordinates, and its core is the
+label set found there.
 
 \subsection{Two stabilizers that would anticommute}
 
-To eliminate the ten surviving label sets, we use a simple obstruction
+To eliminate the remaining label sets, we use a simple obstruction
 inside \(W\). For each label \(\xi_i\), fix an arbitrary word
-\(y_i\in W\) with syndrome \(\xi_i\).
+\(y_i\in W\) in the coset \(\xi_i\).
 
 \begin{lemma}\label{lem:pair}
 Let \(\xi_1,\ldots,\xi_m\) be the labels of a \(\qc{16,5,{\geq}5}\) code.
@@ -860,10 +1097,10 @@ representatives \(y_i\): any two choices differ by a word in \(C\), and
 both \(r\) and \(r'\) commute with \(C\) by~(i).
 
 \begin{proposition}\label{prop:pairs}
-For each of the ten label sets of Proposition~\ref{prop:labels}, there
-are operators \(r,r'\in W\) with properties~(i), (ii), and~(iii) of
-Lemma~\ref{lem:pair}. They are listed in Table~\ref{tab:pairs} of
-Appendix~\ref{app:pairs}.
+For each of the fourteen label sets left by
+Proposition~\ref{prop:labels}, there are operators \(r,r'\in W\) with
+properties~(i), (ii), and~(iii) of Lemma~\ref{lem:pair}. They are listed
+in Table~\ref{tab:pairs} of Appendix~\ref{app:pairs}.
 \end{proposition}
 
 Our checker finds each pair as follows. The vectors satisfying~(i)
@@ -875,23 +1112,26 @@ computes a basis of \(U\), picks two basis vectors that anticommute, and
 verifies properties~(i), (ii), and~(iii) directly on their Pauli
 strings.
 
-\begin{example}[Class \(979\), \(m=7\)]
-Here \(W\) has nine coordinates and \(\dim U=4\). The operators
-\(r=\mathtt{XIIXXYZYI}\) and \(r'=\mathtt{ZYZXYYZXY}\) satisfy~(i)
-and~(ii). Their letters anticommute on exactly three of the nine
-coordinates (the first, fifth, and eighth). Since three is odd, \(r\)
-and \(r'\) anticommute. By Lemma~\ref{lem:pair}, they would extend to
-two anticommuting stabilizer words.
+\begin{example}[Class \(83\), \(m=7\)]
+Here \(W\) has nine coordinates: the eight of \(J\), in the order of the
+representative of class \(83\), followed by the moved qubit. The
+operators \(r=\mathtt{XIIXXYZYI}\) and \(r'=\mathtt{ZYZXYYZXY}\)
+satisfy~(i) and~(ii). Their letters anticommute on exactly three of the
+nine coordinates (the first, fifth, and eighth). Since three is odd,
+\(r\) and \(r'\) anticommute. By Lemma~\ref{lem:pair}, they would extend
+to two anticommuting stabilizer words.
 \end{example}
 
 \subsection{A positive control}
 
-To verify the program on a case where a code exists, we ran it on a pure
-\(\qc{16,4,5}\) code. Its minimum stabilizer weight is six and \(W/C\)
-has dimension \(11\); every other step is identical. The search finds
-\(101{,}127\) label sets for its shortened code, including the code's
-actual labels. For those actual labels, every pair of operators in \(U\)
-commutes, as Lemma~\ref{lem:pair} requires.
+To test the elimination on a case where a code exists, we ran it on a
+pure \(\qc{16,4,5}\) code. Its minimum stabilizer weight is six and
+\(W/C\) has dimension \(11\); we compute \(\delta\) on \(W/C\) directly by
+breadth-first search, and every other step is identical. After the three
+rules, \(230\) candidates and \(17{,}380\) edges remain, including the
+code's six actual labels and all fifteen edges among them, as
+Lemma~\ref{lem:core} requires. For those actual labels, every pair of
+operators in \(U\) commutes, as Lemma~\ref{lem:pair} requires.
 
 %=====================================================================
 \section{Proof of Theorem~\ref{thm:main} and the computations}\label{sec:proof}
@@ -904,47 +1144,56 @@ summarize how to reproduce the computations.
 Suppose \(S\) is a \(\qc{16,5,d}\) code with \(d\geq5\). By
 Corollary~\ref{cor:pure} and Lemma~\ref{lem:heavy}, \(S\) is pure to
 distance five and its minimum stabilizer weight is \(m\in\{6,7,8\}\).
-Choose \(p\) and \(T\) as in Section~\ref{sec:shorten}. By
-Lemma~\ref{lem:rankone}, the shortened code \(C\) is an additive
-\((16-m,2^{22-2m},{\geq}5)_4\) code, so it is equivalent to one of the
-classes in Table~\ref{tab:classes}; we may take \(C\) to be that class
-representative. By Lemma~\ref{lem:labels}, the labels of the coordinates
-in \(T\) form a label set for \(C\), so by Proposition~\ref{prop:labels}
-they must be one of the ten surviving sets. Proposition~\ref{prop:pairs}
-then supplies operators \(r,r'\) that Lemma~\ref{lem:pair} forbids.
-Hence no such code exists. Because a \(\qc{16,5,4}\) code exists
-\cite{grassl}, we conclude that \(d_{\max}(16,5)=4\).
+Choose \(p\) and \(T\) as in Section~\ref{sec:shorten}, and a window
+\(J\) with moved qubits \(Q\) as in Section~\ref{sec:window}. By
+Lemma~\ref{lem:window}, Corollary~\ref{cor:window} and
+Proposition~\ref{prop:lists}, after an equivalence the code gives one of
+the cases of Table~\ref{tab:classes}, and \eqref{eq:restore} computes its
+coset weights. By Lemma~\ref{lem:labels}, the labels of the coordinates
+in \(T\) form a label set for that case, so by
+Proposition~\ref{prop:labels} and Lemma~\ref{lem:core} they are one of the
+fourteen sets found there. Proposition~\ref{prop:pairs} then supplies
+operators \(r,r'\) that Lemma~\ref{lem:pair} forbids. Hence no such code
+exists. Because a \(\qc{16,5,4}\) code exists \cite{grassl}, we conclude
+that \(d_{\max}(16,5)=4\).
 \end{proof}
 
-The proof relies on three finite computations:
+The proof relies on four finite computations:
 \begin{enumerate}[label=(\arabic*)]
 \item the five infeasibility certificates of Table~\ref{tab:certs}
  together with the parity identity of Lemma~\ref{lem:parity};
-\item the lengthening census behind Table~\ref{tab:classes}; and
-\item the label search of Proposition~\ref{prop:labels} together with
+\item the ten orbits of Table~\ref{tab:len8} in the proof of
+ Lemma~\ref{lem:len8};
+\item the lists of Proposition~\ref{prop:lists}, with the counts of
+ Appendix~\ref{app:lists}; and
+\item the elimination of Proposition~\ref{prop:labels} together with
  the anticommuting pairs of Proposition~\ref{prop:pairs}.
 \end{enumerate}
-The certificate checker rebuilds each constraint row from scratch and
-verifies every coefficient in exact integer arithmetic. The census
-program regenerates the classifications, checks \eqref{eq:mass} at every
-step, and matches canonical forms against the representatives in
-\pathcode{cells.json}. The label checker computes \(\delta\) for every
-class, enumerates all label sets, finds and verifies a pair for each
-one, and runs the positive control. Both the certificate checker and the
-label checker require only the Python standard library. The script
-{\small\texttt{replay.sh}} runs (1) and (3) in about three minutes on an
-Apple M3 laptop, and {\small\texttt{replay.sh -{}-census}} also runs
-(2).
+One program, \pathcode{check16.py}, carries out all four in about twenty
+seconds on an Apple M3 laptop. It uses only the Python standard library
+and exact integer arithmetic, rebuilds every certificate row from
+scratch, and prints the pairs of Table~\ref{tab:pairs}. A second
+program, \pathcode{control16.py}, runs the positive control. The script
+{\small\texttt{replay.sh}} runs both and compares the output with a
+stored copy.
 
-\emph{A second check.} One can also search for the extension map \(M\)
-directly. A depth-first search and a SAT encoding \cite{cadical,pysat}
-test for a linear map satisfying \eqref{eq:adm} on all of \(E\). Run on
-every class of Table~\ref{tab:classes} as well as the \(43\) classes
-that arise for \(m=9\), both find no solution. An independent reader
-reran this search with a separately written program and obtained the
-same result. This check takes about \(45\) core-hours and is not needed
-for the proof; its code and logs are in
-\pathcode{verification/release16/search/}.
+\emph{A second check.} A longer route reaches the same conclusion
+without the window of Section~\ref{sec:window}. A lengthening census built with nauty \cite{nauty} lists every shortened
+code \(C\) for \(m=6,7,8\), giving \(37\), \(2{,}298\) and \(1{,}579\)
+classes (the counts of \cite[Table~1]{dodeca}), and certifies the lists
+complete by an orbit-stabilizer identity; its \(1{,}579\) classes for
+\(m=8\) are the codes of Proposition~\ref{prop:lists}, in the same order.
+A direct search over all label sets of these \(3{,}914\) classes finds
+none for \(m=6\), one for \(m=7\) (class \(979\)) and the same nine as
+Proposition~\ref{prop:labels} for \(m=8\), each with the pair in
+Table~\ref{tab:pairs}. Separately, a depth-first search and a SAT
+encoding \cite{cadical,pysat} test for a linear map satisfying
+\eqref{eq:adm} on all of \(E\). Run on every class above as well as the
+\(43\) classes that arise for \(m=9\), both find no solution. An
+independent reader reran this search with a separately written program
+and obtained the same result. These checks take from about three minutes
+(the label search) to about \(45\) core-hours (the map search) and are
+not needed for the proof.
 
 %=====================================================================
 \section{A \texorpdfstring{\(\qc{17,5,5}\)}{[[17,5,5]]} code}\label{sec:code}
@@ -1123,17 +1372,19 @@ produces a \(\qc{n,5,d'}\) code with \(d'\geq5\).
 
 %=====================================================================
 \section*{Data availability}
-The programs, certificates, class representatives and search records are
-available at \url{https://github.com/brandonlign/quantum} and archived on
-Zenodo at
+The programs, certificates, code lists and search records are available
+at \url{https://github.com/brandonlign/quantum} and archived on Zenodo
+at
 \href{https://doi.org/10.5281/zenodo.23874369}{doi:10.5281/zenodo.23874369}.
-The representatives used here are in \pathcode{cells.json} (SHA-256
-\texttt{181b2754\ldots d4d114755}).
-The certificate checker, the label checker, the census programs and the
-replay script \pathcode{replay.sh} are in
-\pathcode{verification/release16/}; the label checker is
-\pathcode{labels/check\_labels.py}, and the programs and logs of the
-second check are in \pathcode{search/}.
+The program \pathcode{check16.py}, which carries out every computation of
+the proof, the positive control \pathcode{control16.py} and the replay
+script \pathcode{replay.sh} are in \pathcode{verification/release16/}.
+The \(1{,}579\) eight-qubit codes are stored in \pathcode{check16.py} in
+the order of \pathcode{census/cells.json} (SHA-256
+\texttt{181b2754\ldots d4d114755}). The programs and logs of the second
+check are in the same directory: the lengthening census in
+\pathcode{census/}, the label search in \pathcode{labels/}, and the
+direct search in \pathcode{search/}.
 The generators of Table~\ref{tab:gens} and a checker for
 Theorem~\ref{thm:code}, which runs in about a second using only the
 Python standard library, are in \pathcode{codes/17-5-5/verification/}.
@@ -1223,124 +1474,140 @@ Reducing modulo \(4096\) yields \(2048(A_1+A_2+A_3+A_4)\equiv0\).
 \end{proof}
 
 %=====================================================================
-\section{Census completeness and graph encoding}\label{app:census}
 
-This appendix establishes the orbit-stabilizer mass identity that
-certifies completeness of the lengthening census in
-Section~\ref{sec:census}, along with the graph-encoding lemma used to
-decide equivalence and compute automorphism group orders.
+%=====================================================================
+\section{Completeness of the code lists}\label{app:lists}
 
-\subsection{The lengthening bijection and mass identity}
+This appendix proves Proposition~\ref{prop:lists}. At length \(n\), the
+equivalence group is \(S_n\ltimes\mathrm{GL}(2,2)^n\), of order
+\(n!\,6^n\). Because \(\Aut D\) is the stabilizer of \(D\) in this group,
+the class of \(D\) contains \(n!\,6^n/|\Aut D|\) labeled codes.
 
-At length \(\ell\), the equivalence group is
-\(S_\ell\ltimes\mathrm{GL}(2,2)^\ell\), which has order
-\(\ell!\,6^\ell\). Because \(\Aut C\) is the stabilizer of \(C\) in this
-group, the equivalence class of \(C\) contains
-\(\ell!\,6^\ell/|\Aut C|\) labeled codes.
+\subsection{Coordinates and their subspaces}
 
-The census constructs codes one coordinate at a time using the following
-bijection between codes of length \(\ell+1\) and extensions of codes of
-length \(\ell\). Let \(D\) be a labeled \((\ell+1,2^c,{\geq}5)_4\) code,
-and let \(\rho\in\{0,1,2\}\) be the dimension of the projection of \(D\)
-onto its last coordinate. Taking the words of \(D\) whose last letter is
-\(I\) and deleting that coordinate gives the shortened code \(P\), which
-is an \((\ell,2^{c-\rho},{\geq}5)_4\) code. For \(d\in D\), write \(d'\)
-for its restriction to the first \(\ell\) coordinates and \(\alpha(d)\)
-for its last letter. The map \(d\mapsto d'+P\) from \(D\) to
-\(V_\ell/P\) has kernel \(P\times\{I\}\): if \(\alpha(d)\neq0\) and
-\(d'\in P\), subtracting \((d',I)\in D\) would produce a weight-one word
-in \(D\), which is impossible. Its image \(U\) therefore has dimension
-\(\rho\), and \(\psi(d'+P)=\alpha(d)\) defines an injective linear map
-\(U\to\F^2\). Every word in a nonzero coset \(u\in U\), followed by
-\(\psi(u)\neq0\), lies in \(D\), so every nonzero coset in \(U\) has
-minimum weight at least four.
+Write the words of an additive \((n,2^k)_4\) code \(D\) as \(c(u)\) for
+messages \(u\in\F^k\), as in the proof of Lemma~\ref{lem:len8}. The
+\(X\) and \(Z\) bits of coordinate \(j\) are linear functionals of
+\(u\), and we let \(\Pi_j\leq(\F^k)^*\) be their span. The \emph{rank}
+of coordinate \(j\) is \(\dim\Pi_j\in\{0,1,2\}\), and a coordinate of
+rank two is \emph{full}. The word \(c(u)\) is \(I\) at coordinate \(j\)
+exactly when \(u\) annihilates \(\Pi_j\), so a coordinate of rank
+\(\rho\) is nonidentity on \(2^k-2^{k-\rho}\) words.
 
-Conversely, let \(P\) be any \((\ell,2^{c-\rho},{\geq}5)_4\) code, let
-\(U\leq V_\ell/P\) be a \(\rho\)-dimensional subspace whose nonzero
-cosets all have minimum weight at least four, and let
-\(\psi:U\to\F^2\) be an injective linear map. Then
-\(\{(x,\psi(x+P)):x+P\in U\}\) is an \((\ell+1,2^c,{\geq}5)_4\) code
-that recovers \(P\), \(U\), and \(\psi\). Thus labeled codes \(D\) are
-in bijection with triples \((P,U,\psi)\). For \(\rho=0,1,2\), each
-subspace \(U\) admits \(1,3,6\) injective maps \(\psi\), respectively.
-Writing \(\mathrm{ext}_\rho(P)\) for the number of pairs \((U,\psi)\),
-double counting yields
-\begin{equation}\label{eq:mass}
- \sum_{\rho=0}^{2}\sum_{P}\frac{\ell!\,6^\ell}{|\Aut P|}\,
- \mathrm{ext}_\rho(P)
- =\sum_{D}\frac{(\ell+1)!\,6^{\ell+1}}{|\Aut D|},
-\end{equation}
-where \(P\) ranges over the parent classes of dimension \(c-\rho\) and
-\(D\) ranges over the listed child classes of dimension \(c\).
-
-Identity \eqref{eq:mass} certifies completeness. Its left-hand side
-counts all labeled children of the complete parent lists, while its
-right-hand side counts the labeled codes belonging to the listed child
-classes. Assuming the parent lists are complete, every labeled child
-falls into some equivalence class, so omitting any class would make the
-left-hand side strictly larger than the right-hand side. Each listed
-child is verified to have the required dimension and distance, and the
-listed children are pairwise inequivalent by Lemma~\ref{lem:graph}
-below. Equality therefore proves that the child list is complete.
-
-\subsection{Graph encoding and induction}
-
-To test equivalence and compute \(|\Aut C|\), we encode each additive
-code as a vertex-colored graph.
-
-\begin{lemma}[Graph encoding]\label{lem:graph}
-For an additive code \(C\) of length \(\ell\), let \(G(C)\) be the
-graph with one vertex of color 0 for each word of \(C\), one vertex of
-color 1 for each pair \((i,\alpha)\) of a coordinate \(i\) and a nonzero
-letter \(\alpha\), an edge from a word to \((i,\alpha)\) when its letter at
-\(i\) is \(\alpha\), and a triangle on the three vertices \((i,\alpha)\) of
-each coordinate. Two codes are equivalent if and only if their graphs
-are isomorphic by a color-preserving isomorphism, and the
-color-preserving automorphisms of \(G(C)\) correspond one-to-one to the
-elements of \(\Aut C\).
+\begin{lemma}\label{lem:fullsite}
+Every additive \((7,2^4,{\geq}5)_4\) code and every additive
+\((8,2^6,{\geq}5)_4\) code has a full coordinate.
 \end{lemma}
 \begin{proof}
-The only edges between color-1 vertices are the \(\ell\) coordinate
-triangles, so any color-preserving isomorphism \(G(C)\to G(C')\) must
-map triangles to triangles. It therefore induces a permutation of the
-coordinates together with, on each coordinate, a permutation of the
-three nonzero letters. Since every permutation of the three nonzero
-letters lies in \(\mathrm{GL}(2,2)\), these combine into an element
-\(g\) of \(S_\ell\ltimes\mathrm{GL}(2,2)^\ell\). Each word is uniquely
-determined by its neighbors in \(G(C)\), so the isomorphism sends each
-word \(v\) of \(C\) to \(g(v)\), giving \(g(C)=C'\). Conversely, every
-\(g\) satisfying \(g(C)=C'\) induces such a color-preserving
-isomorphism, and the two constructions are mutual inverses. Setting
-\(C'=C\) yields the statement for automorphisms.
+The total weight of the words is at least \(5(2^k-1)\). If no coordinate
+were full, it would be at most \(n\,2^{k-1}\). This gives
+\(7\cdot8=56<75\) for \((n,k)=(7,4)\) and \(8\cdot32=256<315\) for
+\((n,k)=(8,6)\).
 \end{proof}
 
-The census calls nauty \cite{nauty} to compute both a canonical form of
-\(G(C)\), which decides equivalence, and the order of its automorphism
-group, which equals \(|\Aut C|\). The recursion starts from the zero
-code on four coordinates, which is the unique \((4,2^c,{\geq}5)_4\) code
-because no length-four word has weight five. At each length
-\(\ell'\leq\ell\), the census constructs every family of dimension
-between \(c-2(\ell-\ell')\) and \(c\), supplying all parents required by
-\eqref{eq:mass}, and verifies \eqref{eq:mass} in every family. By
-induction on the length, every list is complete.
+\begin{lemma}\label{lem:seeds}
+The additive \((6,2^2,{\geq}5)_4\) codes fall into five types: one
+coordinate of rank zero and five full coordinates, or \(s\in\{0,1,2,3\}\)
+coordinates of rank one with distinct kernels and \(6-s\) full
+coordinates. There are
+\[
+ \frac{6\cdot6^5}{6}+\sum_{s=0}^{3}\binom6s\frac{3!}{(3-s)!}\,
+ \frac{3^s\,6^{6-s}}{6}=377{,}136
+\]
+labeled codes in all.
+\end{lemma}
+\begin{proof}
+Each of the three nonzero messages must be nonidentity on at least five
+coordinates, so each is annihilated by at most one coordinate. A
+coordinate of rank zero annihilates all three nonzero messages and one of
+rank one annihilates exactly one, which gives the five types. To count
+labeled codes, count the encoders \(u\mapsto c(u)\) and divide by
+\(|\mathrm{GL}(2,2)|=6\), the number of encoders of each code. A full
+coordinate is one of \(6\) invertible maps \(\F^2\to\F^2\), a coordinate
+of rank one with a given kernel is one of \(3\) maps, and the \(s\)
+coordinates of rank one receive distinct kernels in \(3!/(3-s)!\) ways.
+\end{proof}
+
+\subsection{The marked-mass identity}
+
+Let \(D\) be a labeled \((n,2^k,{\geq}5)_4\) code with a full coordinate
+\(j\). Shortening \(D\) at \(j\) gives a labeled
+\((n-1,2^{k-2},{\geq}5)_4\) code \(P\), and the restrictions of the words
+of \(D\) to the other coordinates form a plane \(U\) in \(V_{n-1}/P\)
+together with an isomorphism \(\psi:U\to\F^2\), recording the letter at
+\(j\). Exactly as in Lemma~\ref{lem:window}, the nonzero cosets in \(U\)
+have minimum weight at least four, so \(U\) is a deep plane of \(P\).
+Conversely, \(P\), a deep plane \(U\), an isomorphism \(\psi\) (one of
+\(6\)) and a position \(j\) (one of \(n\)) determine a labeled code with
+a marked full coordinate. Write \(\mathrm{full}(D)\) for the number of
+full coordinates of \(D\) and \(\mathrm{deep}(P)\) for the number of
+deep planes of \(P\), both invariant under equivalence. Counting the
+pairs (labeled code, marked full coordinate) in two ways gives
+\begin{equation}\label{eq:mass}
+ \sum_{D}\mathrm{full}(D)\,\frac{n!\,6^n}{|\Aut D|}
+ \;=\;6n\sum_{P}\frac{(n-1)!\,6^{n-1}}{|\Aut P|}\,\mathrm{deep}(P),
+\end{equation}
+where \(D\) runs over all classes of \((n,2^k,{\geq}5)_4\) codes and
+\(P\) over all classes of \((n-1,2^{k-2},{\geq}5)_4\) codes.
+
+Suppose the list of classes of \(P\) is complete. If the left side of
+\eqref{eq:mass} is computed only over a list of pairwise inequivalent
+codes and equals the right side, then the list is complete, because by
+Lemma~\ref{lem:fullsite} every missing class would add a positive term.
+
+\begin{proof}[Proof of Proposition~\ref{prop:lists}]
+For \(n=7\), the parents are the five types of Lemma~\ref{lem:seeds},
+which are complete. Over the \(43\) listed codes of length seven, both
+sides of \eqref{eq:mass} equal \(151{,}110{,}852{,}480\). For \(n=8\),
+the parents are these \(43\) codes, and over the \(1{,}579\) listed codes
+of length eight both sides equal \(784{,}041{,}523{,}937{,}280\). In both
+lists, each code is checked to have the stated dimension and minimum
+weight, and the codes are pairwise inequivalent: codes in different
+classes are told apart by weight distributions of the words with given
+letters at one or two coordinates, which are invariant under
+equivalence.
+\end{proof}
+
+\subsection{Automorphism groups}
+
+The orders \(|\Aut D|\) are computed from the subspaces \(\Pi_j\). An
+element of \(\Aut D\) induces an invertible change of message \(T\), and
+\(T\) permutes the multiset \(\{\Pi_j\}\) by precomposition. Conversely,
+for each \(T\) preserving this multiset, the elements of \(\Aut D\) that
+induce \(T\) are obtained by choosing a coordinate permutation that
+matches equal subspaces, in
+\(\prod_\Pi(\text{multiplicity of }\Pi)!\) ways, and on each coordinate
+a letter permutation, which is unique on a full coordinate and one of
+\(2\) or \(6\) on a coordinate of rank one or zero. Hence
+\[
+ |\Aut D|=\#\{T\}\cdot\prod_\Pi(\text{multiplicity of }\Pi)!\cdot
+ 2^{\#\text{rank one}}\cdot6^{\#\text{rank zero}}.
+\]
+The program enumerates the maps \(T\) by a backtracking search that
+first matches the weight distributions of the binary functionals.
 
 %=====================================================================
 \section{The anticommuting pairs}\label{app:pairs}
 
 Table~\ref{tab:pairs} lists, for each label set of
 Proposition~\ref{prop:labels}, the pair of operators \(r,r'\in W\) from
-Proposition~\ref{prop:pairs}. Coordinates of \(W\) follow the order of
-the class representative in \pathcode{cells.json}. Class \(1363\) admits
-two label sets and therefore appears twice. The label checker prints
-this same table and verifies properties (i), (ii), and (iii) of
-Lemma~\ref{lem:pair} for every row.
+Proposition~\ref{prop:pairs}. The class is that of the code \(B\). The
+coordinates of \(W\) are the eight coordinates of \(J\), in the order of
+the class representative, followed by the moved qubit when \(m=7\).
+Class \(1363\) admits two label sets and therefore appears twice.
+\pathcode{check16.py} prints this same table and verifies properties
+(i), (ii), and (iii) of Lemma~\ref{lem:pair} for every row.
 
 \begin{table}[ht]
 \centering\small
 \caption{An anticommuting pair for each label set.}\label{tab:pairs}
 \begin{tabular}{@{}cccc@{}}\toprule
 \(m\)&Class&\(r\)&\(r'\)\\\midrule
-7&979&\texttt{XIIXXYZYI}&\texttt{ZYZXYYZXY}\\
+7&83&\texttt{XIIXXYZYI}&\texttt{ZYZXYYZXY}\\
+7&156&\texttt{YZZZXXXZY}&\texttt{ZYZIZYXIZ}\\
+7&174&\texttt{XIIXXYYIZ}&\texttt{ZYZXYYYZX}\\
+7&788&\texttt{YIZZYIZXI}&\texttt{IZIIZXYZZ}\\
+7&1103&\texttt{YIZZYIZIZ}&\texttt{IZIIZXYYX}\\
 8&23&\texttt{YIXXZIYX}&\texttt{IZZZYZZZ}\\
 8&46&\texttt{IZXIYZIY}&\texttt{ZIZZZZYZ}\\
 8&78&\texttt{XZZYYIIY}&\texttt{IZXZXIZY}\\

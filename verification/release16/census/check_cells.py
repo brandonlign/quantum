@@ -1,4 +1,5 @@
-"""Completeness of census/cells.json and emptiness of the cells used in Lemma 7 of the paper.
+"""Completeness of census/cells.json and emptiness of the (10,2^11), (9,2^9) and (8,2^7)
+cells, a second check of Lemma 4.2 of papers/sixteen/main.tex.
 
 Runs the orbit-stabilizer mass-checked lengthening census (mass_census.py) twice:
   * to (10,2^10): visits (7,2^4), (8,2^6), (9,2^8), (10,2^10) and asserts the labelled mass identity

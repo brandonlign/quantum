@@ -1,5 +1,5 @@
 /* phisearch3: exhaustive prefix-map search = phisearch2's forward checking + phisearch's symmetry
-   breaking (proof: Lemma 10 of the paper):  (a) xi_0 < ... < xi_{m-2} < xi_{m-1} := xor of the others,
+   breaking (sound because permuting the qubits of T and swapping X and Y on one of them preserve p and the conditions):  (a) xi_0 < ... < xi_{m-2} < xi_{m-1} := xor of the others,
    (b) phi(X_iX_{m-1}) < phi(X_iX_{m-1}) ^ xi_i.
    Order: Z basis vectors 0..m-2 first (fixed order, needed for (a)), then the X-type vectors
    most-constrained-first ((b) is per-vector so any order is fine).

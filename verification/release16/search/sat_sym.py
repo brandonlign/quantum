@@ -1,5 +1,5 @@
 """SAT cross-check (sat_check.py encoding: own E basis, own coset minima, CaDiCaL) PLUS the
-symmetry-breaking constraints proved sound in Lemma 10 of the paper:
+symmetry-breaking constraints (sound because permuting the qubits of T and swapping X and Y on one of them preserve p and the conditions):
   (a) xi_0 < xi_1 < ... < xi_{m-1}   (xi_i = phi(Z_i), integer order of syndrome labels)
   (b) phi(X_iX_{m-1}) < phi(X_iX_{m-1}) xor xi_i,  i < m-1
       (<=> phi(X_iX_{m-1}) has a 0 at the top set bit of xi_i).

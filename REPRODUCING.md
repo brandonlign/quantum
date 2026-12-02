@@ -54,16 +54,21 @@ cannot contain the self-dual subcode its construction needs. See
 PYTHON="$PWD/.venv/bin/python" bash verification/release16/replay.sh
 ```
 
-This takes about three minutes on an Apple M3. It checks the five Farkas
-certificates and the parity identity, then runs the label check: for every
-class in `census/cells.json` it lists the label sets (ten in all) and checks an
-anticommuting pair for each, after a positive control on a known [[16,4,5]]
-code. The options add the rest:
+This takes about a minute on an Apple M3 and needs only the standard
+library. `check16.py` (about 20 s) checks the five Farkas certificates and the
+parity identity, the length-eight lemma (no additive (8, 2^7, >=5) code), the
+lists of 43 seven-qubit and 1,579 eight-qubit codes with the marked-mass count
+that proves them complete, and the label elimination for m = 6, 7 and 8. It
+prints an anticommuting pair for each of the 14 label sets left, and
+`replay.sh` compares its output with `EXPECTED_OUTPUT.txt`. `control16.py`
+then runs the same elimination on a known [[16,4,5]] code and checks that the
+code's true labels survive. The options add the second check:
 
 | Option | Adds | Time |
 |---|---|---|
+| `--second` | the certificate files, the parity congruence (needs sympy) and the label search over all 3,914 shortened-code classes | 3 min |
 | `--census` | completeness of `census/cells.json` (needs pynauty) | minutes |
-| `--search` | the second check: a direct DFS and SAT search for the extension map, m = 6 to 9 | 45 core-hours |
+| `--search` | a direct DFS and SAT search for the extension map, m = 6 to 9 | 45 core-hours |
 
 The second check is not needed for the proof. Its logs are in
 `verification/release16/search/logs/`.

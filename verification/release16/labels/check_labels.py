@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The label check for the [[16,5,5]] proof (Sections 5 and 6 of papers/sixteen/main.tex).
+"""The label search kept as a second check of the [[16,5,5]] proof (Section 7 of
+papers/sixteen/main.tex; notation from Sections 5 and 6).
 
 Notation as in the paper.  For a lightest stabilizer word p = Z^m with support T
 (m = 6, 7, 8) and a shortened code C on the other L = 16 - m qubits, the single-qubit
@@ -13,16 +14,16 @@ where delta(u) is the least weight of an operator outside T with syndrome u.
 
 For every class in census/cells.json this program
   1. computes delta for all 1024 syndromes by breadth-first search;
-  2. lists every set of m labels meeting the conditions (Proposition 6.1): it picks
+  2. lists every set of m labels meeting the conditions of Lemma 5.3: it picks
      labels in increasing order, pruning only on necessary conditions, takes the last
      label to be the sum of the others, and then tests every subset;
   3. for each set found, computes U = {r in C^perp : <r, y_i> = 0 for all i} (y_i any
      operator with label xi_i), finds two operators in U that anticommute, and checks
-     the three properties of Lemma 6.2 directly on Pauli strings.
+     the three properties of Lemma 6.4 directly on Pauli strings.
 
 Positive control: the same steps on the known [[16,4,5]] code in q1645.txt.  Its true
 labels must pass the conditions and be found by the search, and its U must be
-isotropic (all of U commutes), as Lemma 6.2 says it must be for a real code.
+isotropic (all of U commutes), as Lemma 6.4 says it must be for a real code.
 
 Standard library only.  Usage: python3 check_labels.py   (a few minutes)
 """
@@ -170,7 +171,7 @@ def anticommuting_pair(Cbasis, ys, L):
 
 
 def check_pair(r1, r2, Cbasis, ys, L):
-    """The three properties of Lemma 6.2, checked on the operators themselves."""
+    """The three properties of Lemma 6.4, checked on the operators themselves."""
     for r in (r1, r2):
         assert all(symp(r, c, L) == 0 for c in Cbasis)   # 1. commutes with C
         assert all(symp(r, y, L) == 0 for y in ys)       # 2. commutes with each label

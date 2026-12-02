@@ -27,8 +27,8 @@ Run from the repository root with assertions enabled (no `python3 -O`).
 |---|---|---|---|
 | [[17,5,5]] | `python3 codes/17-5-5/verification/verify_short.py` | 1 s | standard library |
 | [[18,3,6]] | `python3 codes/18-3-6/verification/verify_all.py` | 3 s | standard library |
-| [[16,5,5]] | `bash verification/release16/replay.sh` | 3 min | sympy |
-| [[16,5,5]], census and second check | `bash verification/release16/replay.sh --census --search` | 45 core-hours | numpy, python-sat, pynauty, C compiler |
+| [[16,5,5]] | `bash verification/release16/replay.sh` | 1 min | standard library |
+| [[16,5,5]], second check | `bash verification/release16/replay.sh --second --census --search` | 45 core-hours | sympy, numpy, python-sat, pynauty, C compiler |
 | [[17,3,6]], finite checks | `python3 verification/replay_certificates.py` and the four `verification/check_*.py` | 2 s | numpy, pynauty |
 | [[17,3,6]], saved searches | `python source/verify.py` | 70 s | evidence archive from Zenodo |
 | [[17,3,6]], every saved record | `python source/verify.py --deep` | 2.2 h | evidence archive from Zenodo |
@@ -44,7 +44,7 @@ expected output. Recorded outputs are in `results/`.
 | `papers/seventeen/` | the [[17,3,6]]/[[18,3,6]] paper (LaTeX source and PDF) |
 | `codes/17-5-5/` | generators and checks for the [[17,5,5]] code |
 | `codes/18-3-6/` | generators, checks and construction of the [[18,3,6]] codes |
-| `verification/release16/` | the [[16,5,5]] certificates, census, label check and second search (`replay.sh`) |
+| `verification/release16/` | the [[16,5,5]] checker `check16.py`, its positive control and the second check (`replay.sh`) |
 | `verification/` | certificates and finite checks for the [[17,3,6]] proof |
 | `source/` | the [[17,3,6]] search programs, saved evidence and its checker |
 | `results/` | recorded outputs of the checks; large reports are gzipped |
