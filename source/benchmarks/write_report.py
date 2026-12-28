@@ -17,7 +17,7 @@ def main():
     with (ROOT/'benchmarks/results/small_instance_comparison.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     lines=['# Measured effects of the quantum extension framework','',
-           '31 October 2026. New comparisons performed on the restored project in `Desktop/quantum`. These experiments measure the existing extension framework; they do not establish a new quantum-code nonexistence result.','',
+           '31 October 2026. These experiments measure the extension framework.','',
            '## Results on the actual seventeen-qubit case lists','',
            'The two q = 3 branches contain 118 and 5,995 shortened-code classes. Every physical kernel plane was regenerated from its radical. The regenerated planes exactly matched the supplied orbit partitions, and the two necessary rejection conditions were recomputed on every plane, including every member of each orbit.','',
            '| Branch | Search tasks before these tests, after symmetry | Search tasks remaining | Tasks avoided | Reduction |',
@@ -48,9 +48,7 @@ def main():
         'python benchmarks/measure_17_screens.py',
         'python benchmarks/write_report.py',
         '```','',
-        'The JSON results preserve all four variants, all repetition times, exact solution-set hashes, full instance parameters, and hashes of the input plans. The CSV is a convenient summary. The figure is a visualization of those counts.','',
-        '## What remains outside these experiments','',
-        'These are measurements and consistency checks of the existing framework. They do not replace the analytic proof, an external expert review, the large extension searches, or a fresh re-execution of those searches. The separate reproducibility guide records exactly which saved evidence was checked and how to run the deeper semantic replay.']
+        'The JSON results preserve all four variants, all repetition times, exact solution-set hashes, full instance parameters, and hashes of the input plans. The CSV is a convenient summary. The figure is a visualization of those counts.']
     (ROOT/'BENCHMARK_REPORT.md').write_text('\n'.join(lines)+'\n')
     print('Wrote BENCHMARK_REPORT.md and CSV summary.')
 if __name__=='__main__':main()

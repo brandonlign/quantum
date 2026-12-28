@@ -1,7 +1,7 @@
 # Quantum stabilizer codes
 
 Brandon Li. This repository settles four open entries in Grassl's table of
-binary stabilizer codes ([codetables.de](https://codetables.de/QECC/QECC.php?q=4)).
+binary stabilizer codes ([codetables.de](https://codetables.de/QECC/)).
 
 | Parameters | Result | Table before |
 |---|---|---|

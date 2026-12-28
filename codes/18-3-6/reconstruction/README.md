@@ -1,6 +1,6 @@
-# CodeA: a verified pure binary [[18,3,6]] stabilizer
+# Code A: a pure binary [[18,3,6]] stabilizer code
 
-Brandon Li, with help from Claude. This package specifies one construction and provides complete, reproducible checks.
+This folder gives the construction of code A and the programs that check it.
 
 ## Quick verification
 

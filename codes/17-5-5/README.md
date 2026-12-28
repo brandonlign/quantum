@@ -22,3 +22,13 @@ seconds from the repository root.
 
 Expected output is in `verification/VERIFICATION.json` and `verification/verify.log`.
 `documentation/normal_form_verification.txt` describes the A5 presentation.
+
+## Search
+
+`verification/search17.cpp` is a randomized local search for pure [[17,5,5]]
+codes with a symmetry of order three. The argument is the random seed. Seed 1
+finds a code equivalent to the one above in a few seconds.
+
+```sh
+c++ -O3 -std=c++17 codes/17-5-5/verification/search17.cpp -o search17 && ./search17 1
+```
