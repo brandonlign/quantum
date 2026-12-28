@@ -1,0 +1,1 @@
+DONE seed=15 T=6 L=1000000 candidates=50000000 restarts=90 hits=0 best=9 seconds=48.14

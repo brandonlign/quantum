@@ -32,3 +32,22 @@ finds a code equivalent to the one above in a few seconds.
 ```sh
 c++ -O3 -std=c++17 codes/17-5-5/verification/search17.cpp -o search17 && ./search17 1
 ```
+
+`verification/search17_logs/` has the output for seeds 1 to 20. Seven of these
+runs found a code, and five of the seven codes are equivalent to the one above.
+To check this (needs `pynauty`, see `verification/requirements.txt` in the
+repository root):
+
+```sh
+python3 codes/17-5-5/verification/check_search17.py
+```
+
+## Comparison with the 18-qubit codes
+
+`verification/compare_codes.py` computes the table that compares this code with
+the [[18,5,5]] and [[18,6,5]] codes in Grassl's table. Their stabilizer matrices
+are in `verification/table9/`. Standard library only.
+
+```sh
+python3 codes/17-5-5/verification/compare_codes.py
+```

@@ -2,7 +2,8 @@
 
 Reads the generator table, the weight-five witness, the rational certificate
 of the upper bound and the F4-nonlinearity remark from the LaTeX source, and
-checks each one in exact arithmetic. Standard library only; run without -O.
+checks each one in exact arithmetic. Pass the path of another version of the
+paper's LaTeX source to check that instead. Standard library only; run without -O.
 """
 import re
 import sys
@@ -14,7 +15,8 @@ if sys.flags.optimize:
     raise RuntimeError("Run without -O: this check uses assertions")
 
 HERE = Path(__file__).resolve().parent
-TEX = (HERE.parents[2] / "papers/sixteen/main.tex").read_text()
+PAPER = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[2] / "papers/sixteen/main.tex"
+TEX = PAPER.read_text()
 N = 17
 MASK = (1 << N) - 1
 
@@ -76,15 +78,17 @@ cs = [y[0] * (i == 0) + y[1] + sum(y[j + 1] * (K(j, i) - 4096 * (i == j)) for j 
       for i in range(N + 1)]
 nums = [0, 8000, 5552, 3856, 2337, 1272, 616, 252, 81, 16, 0, 0, 1, 0, 0, 4, 9, 0]
 assert cs == [F(a, 3417) for a in nums] and y[0] + 4096 * y[1] == -1
-printed = "8000A_1+5552A_2+3856A_3+2337A_4+1272A_5"
-assert printed in TEX and "+616A_6+252A_7+81A_8+16A_9+A_{12}+4A_{15}+9A_{16}" in TEX
+# The identity may be split over several lines of an aligned display.
+joined = re.sub(r"\\\\|&|\s", "", TEX)
+assert ("8000A_1+5552A_2+3856A_3+2337A_4+1272A_5+616A_6+252A_7+81A_8+16A_9"
+        "+A_{12}+4A_{15}+9A_{16}") in joined
 print("PASS bound: printed multipliers give the printed identity equal to -1")
 
-# Remark: Q meets V_T in exactly {0, w}.
+# Remark: Q meets V_T in exactly {0, w}. (The revised paper calls this set A.)
 T = {2, 3, 4, 6, 7, 9, 10, 12}
 supp = lambda a: {i for i in range(N) if (a >> i) & 1 or (a >> (N + i)) & 1}
 inside = [s for s in S if supp(s) <= T]
 w = enc("IIZZYIXZIZZIXIIII")
 assert sorted(inside) == sorted([0, w]) and "IIZZYIXZIZZIXIIII" in TEX
-assert r"T=\{2,3,4,6,7,9,10,12\}" in TEX
+assert re.search(r"[TA]=\\\{2,3,4,6,7,9,10,12\\\}", TEX)
 print("PASS remark: Q meets V_T in two words, so Q is not F4-linear")
